@@ -608,7 +608,7 @@ footer strong{color:var(--text);}
   <h1>Vota con<br><em>Conciencia</em></h1>
   <p class="hero-sub">Perfiles verificados, planes de gobierno y análisis de todos los candidatos a la presidencia de Colombia. Información neutral, datos con fuente.</p>
   <div class="hero-stats">
-    <div class="stat"><div class="stat-num">9</div><div class="stat-label">Candidatos</div></div>
+    <div class="stat"><div class="stat-num">10</div><div class="stat-label">Candidatos</div></div>
     <div class="stat"><div class="stat-num">8</div><div class="stat-label">Temáticas</div></div>
     <div class="stat"><div class="stat-num">+60</div><div class="stat-label">Fuentes</div></div>
   </div>
@@ -707,6 +707,11 @@ footer strong{color:var(--text);}
     <div class="ref-item"><div class="ref-num">26</div><div class="ref-content"><div class="ref-domain">Centro Democrático</div><div class="ref-title">Sitio oficial del partido – ideología y candidatura Paloma Valencia</div><div class="ref-used">Usado en: perfil partido de Paloma Valencia</div><a href="https://www.centrodemocratico.com" target="_blank" class="ref-url">centrodemocratico.com</a></div></div>
     <div class="ref-item"><div class="ref-num">27</div><div class="ref-content"><div class="ref-domain">Pacto Histórico</div><div class="ref-title">Sitio oficial de la coalición – candidatura de Iván Cepeda</div><div class="ref-used">Usado en: partido, plan de gobierno y logros de Iván Cepeda</div><a href="https://www.pactohistorico.com.co" target="_blank" class="ref-url">pactohistorico.com.co</a></div></div>
     <div class="ref-item"><div class="ref-num">28</div><div class="ref-content"><div class="ref-domain">Roy Barreras – Sitio oficial</div><div class="ref-title">Campaña presidencial 2026 – programa y fórmula</div><div class="ref-used">Usado en: plan de gobierno y contexto electoral de Roy Barreras</div><a href="https://www.roybarreras.com" target="_blank" class="ref-url">roybarreras.com</a></div></div>
+    <div class="ref-item"><div class="ref-num">29</div><div class="ref-content"><div class="ref-domain">Romper el Sistema – Sitio oficial</div><div class="ref-title">Movimiento Romper el Sistema – propuestas y candidatura Santiago Botero</div><div class="ref-used">Usado en: perfil general, plan de gobierno y contexto electoral de Santiago Botero</div><a href="https://romperelsistema.com" target="_blank" class="ref-url">romperelsistema.com</a></div></div>
+    <div class="ref-item"><div class="ref-num">30</div><div class="ref-content"><div class="ref-domain">El País Colombia – Elecciones 2026</div><div class="ref-title">De empresario a candidato presidencial: la vida y trayectoria de Santiago Botero</div><div class="ref-used">Usado en: trayectoria, seguridad y paz de Santiago Botero</div><a href="https://www.elpais.com.co/elecciones/de-empresario-en-distintos-sectores-a-candidato-presidencial-la-vida-y-trayectoria-de-santiago-botero-1917.html" target="_blank" class="ref-url">elpais.com.co/elecciones/trayectoria-santiago-botero...</a></div></div>
+    <div class="ref-item"><div class="ref-num">31</div><div class="ref-content"><div class="ref-domain">Colombia.com – Elecciones 2026</div><div class="ref-title">Santiago Botero – Candidato presidencial 2026</div><div class="ref-used">Usado en: propuestas temáticas de Santiago Botero (seguridad, economía, corrupción, paz)</div><a href="https://www.colombia.com/elecciones/2026/candidatos/santiago-botero/" target="_blank" class="ref-url">colombia.com/elecciones/2026/candidatos/santiago-botero/</a></div></div>
+    <div class="ref-item"><div class="ref-num">32</div><div class="ref-content"><div class="ref-domain">Santiago Botero – Sitio oficial</div><div class="ref-title">Propuestas y programa de campaña presidencial 2026</div><div class="ref-used">Usado en: economía, educación, salud, innovación y medio ambiente de Santiago Botero</div><a href="https://santiagobotero.com" target="_blank" class="ref-url">santiagobotero.com</a></div></div>
+    <div class="ref-item"><div class="ref-num">33</div><div class="ref-content"><div class="ref-domain">Romper el Sistema – Instagram</div><div class="ref-title">Comunicaciones y posicionamientos públicos del movimiento</div><div class="ref-used">Usado en: posiciones generales y contexto electoral de Santiago Botero</div><a href="https://www.instagram.com/romperelsistema" target="_blank" class="ref-url">instagram.com/romperelsistema</a></div></div>
   </div>
 
   <div class="refs-section">
@@ -1076,6 +1081,41 @@ const CANDIDATOS = [
     docRating:'Muy Alta',
     calidad:{Seguridad:4,Economía:4,Salud:5,Educación:5,'M. Ambiente':5,Corrupción:5,Paz:5,Innovación:5},
     insight:'Es la candidata con mayor calidad documental del grupo en prácticamente todas las temáticas. El medio ambiente y la anticorrupción son sus ejes más diferenciados. Tiene programa de gobierno formal y técnicamente robusto publicado.',
+  },
+  {
+    id:'botero',
+    nombre:'Santiago Botero',
+    partido:'Romper el Sistema',
+    tendencia:'outsider',
+    color:'#b07ee0',
+    initials:'SB',
+    bio:'Empresario y líder del movimiento Romper el Sistema. Perfil outsider con discurso antisistema centrado en reforma institucional, reducción burocrática y mano dura en seguridad. Sin experiencia previa en cargos de elección popular.',
+    tags:['Antisistema','Seguridad','Emprendimiento','Reforma institucional'],
+    educacion:['Información académica completa no verificada en fuentes institucionales públicas','Se menciona experiencia en liderazgo organizacional y gestión empresarial'],
+    timeline:[
+      {year:'–',desc:'Empresario y líder organizacional'},
+      {year:'–',desc:'Promotor de proyectos de transformación social'},
+      {year:'2026',desc:'Candidato presidencial por Romper el Sistema'},
+    ],
+    privados:['Empresario en diversos sectores','Líder organizacional','Promotor del movimiento ciudadano Romper el Sistema'],
+    proyectos:['Fundación del movimiento Romper el Sistema','Campaña de reforma institucional y participación ciudadana'],
+    plan:{
+      Economía:'Reducción del Estado, menos trámites, incentivos empresariales, atracción de inversión, impulso al emprendimiento, gestión pública por indicadores',
+      Salud:'Eficiencia administrativa, mejor gestión de recursos, reducción de desperdicios, optimización operativa',
+      Educación:'Educación técnica y formación para el trabajo, capacidades digitales, emprendimiento, vinculación con sector productivo',
+      Seguridad:'Endurecimiento de penas, fortalecimiento de Fuerza Pública, recuperación del control territorial, tolerancia mínima frente al crimen organizado',
+      'Medio Ambiente':'Desarrollo sostenible compatible con inversión, aprovechamiento responsable de recursos, productividad con sostenibilidad',
+      Corrupción:'Reducción de burocracia, simplificación institucional, gestión basada en resultados, transparencia administrativa',
+      Paz:'Recuperación territorial, fortalecimiento institucional, combate a grupos armados, seguridad previa a nuevas negociaciones',
+      Innovación:'Digitalización estatal, tecnología para productividad, transformación empresarial, innovación privada, emprendimiento tecnológico',
+    },
+    controversias:'No se identificaron condenas penales ampliamente documentadas en las fuentes consultadas. La ausencia de hallazgos no implica inexistencia de investigaciones dado su menor nivel de exposición pública.',
+    vp:{nombre:'Carlos Fernando Cuevas',desc:'Asociado públicamente como fórmula vicepresidencial dentro del movimiento Romper el Sistema. Información pública verificable sobre su trayectoria es limitada.'},
+    fortalezas:['Perfil outsider diferenciado','Discurso antisistema atractivo para electores antiestablishment','Enfoque claro en seguridad y reforma institucional'],
+    debilidades:['Menor reconocimiento nacional','Baja estructura política tradicional','Información pública limitada','Menor cobertura mediática'],
+    docRating:'Media',
+    calidad:{Seguridad:4,Economía:3,Salud:2,Educación:2,'M. Ambiente':1,Corrupción:4,Paz:2,Innovación:3},
+    insight:'Es posiblemente la propuesta outsider más articulada en seguridad y anticorrupción del grupo. Sin embargo, en salud, educación y medio ambiente la información disponible es escasa. Su narrativa antisistema es consistente pero con menor profundidad programática.',
   }
 ];
 
@@ -1084,7 +1124,7 @@ const TEMAS = [
     id:'seguridad',label:'🔒 Seguridad',
     intro:'La seguridad es el tema transversal de prácticamente todos los candidatos. Existen tres enfoques claramente diferenciados que reflejan visiones de país distintas.',
     grupos:[
-      {label:'Mano dura y control territorial',cands:['De la Espriella','Valencia','Miguel Uribe']},
+      {label:'Mano dura y control territorial',cands:['De la Espriella','Valencia','Miguel Uribe','Santiago Botero']},
       {label:'Seguridad institucional y tecnológica',cands:['Claudia López','Lizcano']},
       {label:'Seguridad ligada a transformación social',cands:['Cepeda','Fajardo','Murillo','Roy Barreras']},
     ],
@@ -1098,9 +1138,10 @@ const TEMAS = [
       {nombre:'Roy Barreras',rating:'Media-Alta',diag:'Colombia enfrenta degradación simultánea de seguridad territorial, economías ilegales y legitimidad institucional.',props:['Fortalecimiento institucional del Estado','Inteligencia estratégica','Recuperación territorial','Protección de líderes sociales','Seguridad vinculada a inversión social']},
         {nombre:'Fajardo',rating:'Alta',diag:'Seguridad requiere simultáneamente fuerza estatal, prevención social, educación y oportunidades económicas.',props:['Fortalecer policía','Expandir grupos Gaula','Intervención social focalizada','Programas para jóvenes']},
       {nombre:'Murillo',rating:'Media-Alta',diag:'Seguridad asociada a presencia estatal, desarrollo territorial y protección ambiental.',props:['Inversión regional','Fortalecimiento institucional','Control de economías ilegales']},
+      {nombre:'Santiago Botero',rating:'Alta',diag:'Colombia enfrenta una crisis de autoridad estatal con expansión de grupos criminales, debilitamiento de la capacidad disuasiva y aumento de la delincuencia urbana.',props:['Endurecimiento de penas','Fortalecimiento de Fuerza Pública','Recuperación del control territorial','Incremento de capacidades operativas','Mayor autoridad policial','Tolerancia mínima frente al crimen organizado']},
     ],
     conclusion:[
-      {bloque:'Mano dura y control territorial',cands:'De la Espriella, Valencia, Uribe'},
+      {bloque:'Mano dura y control territorial',cands:'De la Espriella, Valencia, Uribe, Botero'},
       {bloque:'Seguridad institucional y tecnológica',cands:'Claudia López, Lizcano'},
       {bloque:'Seguridad y transformación social',cands:'Cepeda, Fajardo, Murillo'},
     ],
@@ -1109,7 +1150,7 @@ const TEMAS = [
     id:'economia',label:'📈 Economía',
     intro:'En economía la diferencia ideológica es mucho más evidente. Los candidatos se agrupan en cinco escuelas económicas distintas.',
     grupos:[
-      {label:'Libre mercado fuerte',cands:['De la Espriella','Valencia','Miguel Uribe']},
+      {label:'Libre mercado fuerte',cands:['De la Espriella','Valencia','Miguel Uribe','Santiago Botero']},
       {label:'Economía social de mercado',cands:['Claudia López','Fajardo']},
       {label:'Desarrollo sostenible territorial',cands:['Murillo']},
       {label:'Estado más activo / redistributivo',cands:['Iván Cepeda','Roy Barreras']},
@@ -1125,9 +1166,10 @@ const TEMAS = [
         {nombre:'Iván Cepeda',rating:'Alta',diag:'La desigualdad como principal problema económico.',props:['Mayor presencia estatal','Redistribución','Fortalecimiento de derechos sociales','Desarrollo rural']},
       {nombre:'Fajardo',rating:'Alta',diag:'El crecimiento económico depende de educación e institucionalidad.',props:['Productividad','Innovación','Capital humano','Desarrollo regional']},
       {nombre:'Murillo',rating:'Media-Alta',diag:'Crecimiento económico compatible con sostenibilidad ambiental.',props:['Transición productiva','Desarrollo regional','Economía verde','Inclusión territorial']},
+      {nombre:'Santiago Botero',rating:'Media-Alta',diag:'Colombia está frenada por exceso de burocracia, regulación excesiva, baja productividad y falta de competitividad.',props:['Reducción del tamaño del Estado','Menos trámites','Incentivos empresariales','Atracción de inversión','Impulso al emprendimiento','Gestión pública basada en indicadores']},
     ],
     conclusion:[
-      {bloque:'Liberal-conservadora',cands:'Valencia, Uribe, De la Espriella'},
+      {bloque:'Liberal-conservadora',cands:'Valencia, Uribe, De la Espriella, Botero'},
       {bloque:'Centro reformista',cands:'Claudia López, Fajardo'},
       {bloque:'Economía digital',cands:'Lizcano'},
       {bloque:'Desarrollo sostenible',cands:'Murillo'},
@@ -1140,7 +1182,7 @@ const TEMAS = [
     grupos:[
       {label:'Reformar el sistema preservando aseguramiento',cands:['Claudia López','Fajardo','Valencia','Miguel Uribe','Roy Barreras']},
       {label:'Mayor intervención estatal / fortalecimiento público',cands:['Cepeda','Murillo']},
-      {label:'Salud como tema secundario',cands:['De la Espriella','Lizcano']},
+      {label:'Salud como tema secundario',cands:['De la Espriella','Lizcano','Santiago Botero']},
     ],
     bloques:[
       {nombre:'Iván Cepeda',rating:'Alta',diag:'Sistema actual genera inequidades territoriales y dificultades de acceso. Dependencia de intermediarios, debilidad de atención primaria.',props:['Fortalecimiento de la red pública','Atención primaria preventiva','Cobertura territorial ampliada','Mayor presencia estatal en zonas rurales','Reducción de barreras administrativas']},
@@ -1152,6 +1194,7 @@ const TEMAS = [
       {nombre:'Miguel Uribe',rating:'Media',diag:'El sistema debe preservarse y fortalecerse. Continuidad con ajustes.',props:['Continuidad institucional','Ajustes administrativos','Mejora de oportunidad','Sostenibilidad financiera']},
       {nombre:'Lizcano',rating:'Media',diag:'La salud como problema de modernización institucional.',props:['Historia clínica digital','Interoperabilidad','Telemedicina','Transformación tecnológica']},
       {nombre:'De la Espriella',rating:'Baja',diag:'No ha desarrollado la salud como eje principal. Prioridad secundaria frente a seguridad y economía.',props:['Mejorar eficiencia estatal','Garantizar prestación de servicios']},
+      {nombre:'Santiago Botero',rating:'Media-Baja',diag:'La salud no aparece como prioridad principal. Su enfoque es desde la eficiencia administrativa.',props:['Mejor gestión de recursos','Reducción de desperdicios','Optimización administrativa','Mayor eficiencia operativa']},
     ],
     conclusion:[
       {bloque:'Reforma progresiva del sistema',cands:'Claudia López, Fajardo'},
@@ -1164,7 +1207,7 @@ const TEMAS = [
     intro:'En educación, la diferencia entre candidatos no es solo ideológica sino de profundidad programática. Prácticamente todos dicen que la educación importa, pero pocos presentan mecanismos concretos.',
     grupos:[
       {label:'Educación como motor de transformación',cands:['Fajardo','Cepeda','Roy Barreras']},
-      {label:'Educación para productividad y empleo',cands:['Claudia López','Valencia']},
+      {label:'Educación para productividad y empleo',cands:['Claudia López','Valencia','Santiago Botero']},
       {label:'Educación territorial',cands:['Murillo']},
       {label:'Educación digital',cands:['Lizcano']},
     ],
@@ -1178,10 +1221,11 @@ const TEMAS = [
       {nombre:'Miguel Uribe',rating:'Media',diag:'La calidad educativa es insuficiente.',props:['Fortalecer estándares','Mejorar desempeño académico','Vinculación laboral']},
       {nombre:'Lizcano',rating:'Media',diag:'El sistema educativo no está preparando para la economía digital.',props:['Competencias digitales','Programación','Tecnología educativa','Innovación']},
       {nombre:'De la Espriella',rating:'Baja',diag:'No es un eje principal de campaña. Referencias generales y poco desarrolladas.',props:['Propuestas generales sin mayor detalle']},
+      {nombre:'Santiago Botero',rating:'Media',diag:'Considera que existe desconexión entre educación y empleo. Enfoque orientado a productividad y empleabilidad.',props:['Educación técnica','Formación para el trabajo','Emprendimiento','Capacidades digitales','Vinculación con sector productivo']},
     ],
     conclusion:[
       {bloque:'Educación y transformación social',cands:'Fajardo, Cepeda'},
-      {bloque:'Educación para productividad',cands:'Claudia López, Valencia'},
+      {bloque:'Educación para productividad',cands:'Claudia López, Valencia, Botero'},
       {bloque:'Educación territorial',cands:'Murillo'},
       {bloque:'Educación digital',cands:'Lizcano'},
     ],
@@ -1192,7 +1236,7 @@ const TEMAS = [
     grupos:[
       {label:'Ambientalismo como eje central',cands:['Claudia López','Murillo','Cepeda']},
       {label:'Ambientalismo compatible con crecimiento',cands:['Fajardo','Lizcano','Roy Barreras']},
-      {label:'Ambientalismo subordinado a economía',cands:['Valencia','Miguel Uribe','De la Espriella']},
+      {label:'Ambientalismo subordinado a economía',cands:['Valencia','Miguel Uribe','De la Espriella','Santiago Botero']},
     ],
     bloques:[
       {nombre:'Claudia López',rating:'Muy Alta',diag:'Colombia posee ventaja estratégica por biodiversidad pero enfrenta deforestación, minería ilegal, degradación hídrica.',props:['Protección de páramos','Recuperación de cuencas hidrográficas','Fortalecimiento de áreas protegidas','Transición energética gradual','Economía verde','Desarrollo urbano sostenible']},
@@ -1204,11 +1248,12 @@ const TEMAS = [
       {nombre:'Paloma Valencia',rating:'Media-Alta',diag:'Prioriza crecimiento económico y seguridad energética. La protección no debe frenar el desarrollo.',props:['Aprovechamiento de recursos naturales','Seguridad energética','Regulación ambiental eficiente']},
       {nombre:'Miguel Uribe',rating:'Media',diag:'Desarrollo ambiental asociado a crecimiento económico.',props:['Aprovechamiento responsable de recursos','Desarrollo energético','Fortalecimiento institucional']},
       {nombre:'De la Espriella',rating:'Baja',diag:'No identifica el medio ambiente como un eje central de campaña.',props:['Referencias subordinadas al crecimiento económico']},
+      {nombre:'Santiago Botero',rating:'Baja',diag:'No presenta una agenda ambiental especialmente desarrollada. Su visión está subordinada al crecimiento económico.',props:['Desarrollo sostenible compatible con inversión','Aprovechamiento responsable de recursos','Productividad con sostenibilidad']},
     ],
     conclusion:[
       {bloque:'Ambientalismo estructural',cands:'Claudia López, Murillo, Cepeda'},
       {bloque:'Sostenibilidad e innovación',cands:'Fajardo, Lizcano'},
-      {bloque:'Ambientalismo subordinado al crecimiento',cands:'Valencia, Uribe, De la Espriella'},
+      {bloque:'Ambientalismo subordinado al crecimiento',cands:'Valencia, Uribe, De la Espriella, Botero'},
     ],
   },
   {
@@ -1219,6 +1264,7 @@ const TEMAS = [
       {label:'Transparencia ligada a fortalecimiento estatal',cands:['Cepeda','Murillo','Roy Barreras']},
       {label:'Control y sanción',cands:['Valencia','Miguel Uribe']},
       {label:'Tecnología como solución',cands:['Lizcano']},
+      {label:'Antisistema y reducción burocrática',cands:['Santiago Botero']},
     ],
     bloques:[
       {nombre:'Claudia López',rating:'Muy Alta',diag:'Corrupción como obstáculo al desarrollo: captura del Estado, contratación irregular, falta de transparencia.',props:['Gobierno abierto y datos públicos','Trazabilidad contractual','Fortalecimiento de organismos de control','Digitalización estatal']},
@@ -1230,12 +1276,14 @@ const TEMAS = [
       {nombre:'Lizcano',rating:'Media',diag:'Corrupción asociada a falta de digitalización.',props:['Gobierno digital','Automatización de trámites','Datos abiertos']},
       {nombre:'Roy Barreras',rating:'Media-Baja',diag:'Plantea que la corrupción afecta la legitimidad institucional y la confianza ciudadana, pero no es su eje más desarrollado.',props:['Transparencia administrativa','Fortalecimiento institucional','Modernización estatal','Rendición de cuentas']},
         {nombre:'De la Espriella',rating:'Baja',diag:'Corrupción principalmente como problema de impunidad.',props:['Endurecimiento de sanciones','Mayor capacidad investigativa']},
+      {nombre:'Santiago Botero',rating:'Alta',diag:'La corrupción es consecuencia de burocracia excesiva, clientelismo y captura política del Estado. Es uno de sus ejes más visibles.',props:['Reducción de burocracia','Simplificación institucional','Gestión basada en resultados','Transparencia administrativa']},
     ],
     conclusion:[
       {bloque:'Reforma institucional',cands:'Claudia López, Fajardo'},
       {bloque:'Transparencia y participación',cands:'Cepeda, Murillo'},
       {bloque:'Control y sanción',cands:'Valencia, Uribe'},
       {bloque:'Tecnología como solución',cands:'Lizcano'},
+      {bloque:'Antisistema y reducción burocrática',cands:'Botero'},
     ],
   },
   {
@@ -1244,7 +1292,7 @@ const TEMAS = [
     grupos:[
       {label:'Paz como eje central del gobierno',cands:['Cepeda','Murillo','Roy Barreras']},
       {label:'Paz como complemento de seguridad y desarrollo',cands:['Fajardo','Claudia López']},
-      {label:'Seguridad por encima de los procesos de paz',cands:['Valencia','Miguel Uribe','De la Espriella']},
+      {label:'Seguridad por encima de los procesos de paz',cands:['Valencia','Miguel Uribe','De la Espriella','Santiago Botero']},
     ],
     bloques:[
       {nombre:'Iván Cepeda',rating:'Muy Alta',diag:'Incumplimiento parcial de los acuerdos y ausencia del Estado en amplias regiones como causa principal de violencia.',props:['Implementación integral del Acuerdo de Paz','Fortalecimiento de los PDET','Protección de líderes sociales','Desarrollo rural integral','Sustitución de economías ilícitas','Fortalecimiento de justicia transicional']},
@@ -1256,11 +1304,12 @@ const TEMAS = [
       {nombre:'Miguel Uribe',rating:'Media',diag:'Fortalecimiento de la seguridad como requisito previo para cualquier estabilización.',props:['Recuperación territorial','Combate al narcotráfico','Fortalecimiento institucional']},
       {nombre:'De la Espriella',rating:'Media',diag:'La prioridad es derrotar estructuras criminales.',props:['Fortalecimiento militar','Recuperación del control territorial','Incremento de capacidades operativas']},
       {nombre:'Lizcano',rating:'Baja',diag:'No presenta una agenda de paz particularmente desarrollada.',props:['La paz aparece asociada a modernización estatal y tecnología']},
+      {nombre:'Santiago Botero',rating:'Media',diag:'Considera que la paz debe construirse desde la autoridad estatal. Crítico frente a procesos de negociación sin control territorial.',props:['Recuperación territorial','Fortalecimiento institucional','Combate a grupos armados','Seguridad previa a nuevas negociaciones']},
     ],
     conclusion:[
       {bloque:'Paz territorial y transformación social',cands:'Cepeda, Murillo'},
       {bloque:'Paz institucional',cands:'Claudia López, Fajardo'},
-      {bloque:'Seguridad como condición previa',cands:'Valencia, Uribe, De la Espriella'},
+      {bloque:'Seguridad como condición previa',cands:'Valencia, Uribe, De la Espriella, Botero'},
     ],
   },
   {
@@ -1269,7 +1318,7 @@ const TEMAS = [
     grupos:[
       {label:'Innovación como eje central',cands:['Lizcano']},
       {label:'Innovación para modernizar el Estado',cands:['Claudia López','Fajardo']},
-      {label:'Innovación para competitividad',cands:['Valencia','Miguel Uribe']},
+      {label:'Innovación para competitividad',cands:['Valencia','Miguel Uribe','Santiago Botero']},
       {label:'Innovación subordinada a otras prioridades',cands:['Cepeda','Murillo','De la Espriella','Roy Barreras']},
     ],
     bloques:[
@@ -1282,18 +1331,18 @@ const TEMAS = [
       {nombre:'Roy Barreras',rating:'Media',diag:'Colombia necesita modernizar el Estado y aumentar productividad. La innovación como herramienta de modernización, no como eje ideológico central.',props:['Digitalización estatal','Tecnología aplicada a salud y educación','Innovación productiva','Conectividad regional']},
         {nombre:'Murillo',rating:'Media',diag:'Innovación asociada a sostenibilidad y desarrollo regional.',props:['Innovación ambiental','Tecnología para transición energética','Modernización regional']},
       {nombre:'De la Espriella',rating:'Baja',diag:'No existe una agenda tecnológica claramente desarrollada.',props:['Menciones ligadas a seguridad e inteligencia']},
+      {nombre:'Santiago Botero',rating:'Media-Alta',diag:'Colombia necesita modernizarse para competir internacionalmente. Su experiencia empresarial influye fuertemente en esta visión.',props:['Digitalización estatal','Tecnología para productividad','Transformación empresarial','Innovación privada','Emprendimiento tecnológico']},
     ],
     conclusion:[
       {bloque:'Innovación como eje de desarrollo nacional',cands:'Lizcano'},
       {bloque:'Innovación para modernización estatal',cands:'Claudia López, Fajardo'},
-      {bloque:'Innovación para competitividad económica',cands:'Valencia, Uribe'},
+      {bloque:'Innovación para competitividad económica',cands:'Valencia, Uribe, Botero'},
       {bloque:'Innovación subordinada a otras agendas',cands:'Cepeda, Murillo, De la Espriella'},
     ],
   },
 ];
 
 const CALIDAD_GLOBAL = [
-  {nombre:'Claudia López',tendencia:'centro',rating:'Muy Alta',calidad:{Seguridad:5,Economía:5,Salud:5,Educación:5,'M. Ambiente':5,Corrupción:5,Paz:5,Innovación:5}},
   {nombre:'Claudia López',tendencia:'centro',rating:'Muy Alta',calidad:{Seguridad:4,Economía:4,Salud:5,Educación:5,'M. Ambiente':5,Corrupción:5,Paz:5,Innovación:5}},
   {nombre:'Sergio Fajardo',tendencia:'centro',rating:'Muy Alta',calidad:{Seguridad:4,Economía:4,Salud:4,Educación:5,'M. Ambiente':4,Corrupción:4,Paz:4,Innovación:4}},
   {nombre:'Paloma Valencia',tendencia:'derecha',rating:'Alta',calidad:{Seguridad:5,Economía:4,Salud:4,Educación:4,'M. Ambiente':3,Corrupción:4,Paz:4,Innovación:3}},
@@ -1303,6 +1352,7 @@ const CALIDAD_GLOBAL = [
   {nombre:'Miguel Uribe',tendencia:'derecha',rating:'Media',calidad:{Seguridad:3,Economía:3,Salud:2,Educación:2,'M. Ambiente':2,Corrupción:2,Paz:2,Innovación:2}},
   {nombre:'Roy Barreras',tendencia:'centro',rating:'Media-Alta',calidad:{Seguridad:3,Economía:2,Salud:2,Educación:2,'M. Ambiente':2,Corrupción:2,Paz:5,Innovación:2}},
   {nombre:'De la Espriella',tendencia:'derecha',rating:'Media-Baja',calidad:{Seguridad:3,Economía:3,Salud:1,Educación:1,'M. Ambiente':1,Corrupción:1,Paz:3,Innovación:1}},
+  {nombre:'Santiago Botero',tendencia:'outsider',rating:'Media',calidad:{Seguridad:4,Economía:3,Salud:2,Educación:2,'M. Ambiente':1,Corrupción:4,Paz:2,Innovación:3}},
 ];
 
 // ══════════════════════════════════════════

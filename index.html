@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vota Consciente – Colombia 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,900;1,300&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --amarillo: #F5C400;
+  --azul: #003087;
+  --rojo: #C0111F;
+  --bg: #09090d;
+  --bg2: #111118;
+  --bg3: #18181f;
+  --card: #141419;
+  --border: rgba(255,255,255,0.07);
+  --text: #ece9e2;
+  --muted: #7a7888;
+  --accent: #F5C400;
+  --izq: #e05555;
+  --cen: #5598e0;
+  --der: #55b8a0;
+  --out: #b07ee0;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'IBM Plex Sans',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ─── TOPBAR ─── */
+.topbar{
+  position:sticky;top:0;z-index:999;
+  background:rgba(9,9,13,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 32px;
+  height:56px;
+}
+.topbar-brand{
+  font-family:'Fraunces',serif;
+  font-size:1.1rem;font-weight:900;
+  letter-spacing:-0.01em;
+  color:var(--text);
+  display:flex;align-items:center;gap:8px;
+}
+.topbar-brand span{color:var(--amarillo);}
+.topbar-nav{display:flex;gap:4px;}
+.nav-btn{
+  background:none;border:none;
+  color:var(--muted);
+  font-size:0.8rem;font-weight:500;
+  font-family:'IBM Plex Sans',sans-serif;
+  padding:8px 14px;border-radius:8px;
+  cursor:pointer;transition:all 0.18s;
+  letter-spacing:0.02em;
+}
+.nav-btn:hover{color:var(--text);background:var(--bg3);}
+.nav-btn.active{color:var(--amarillo);background:rgba(245,196,0,0.08);}
+
+/* ─── SECTIONS ─── */
+.page-section{display:none;}
+.page-section.active{display:block;}
+
+/* ─── HERO ─── */
+.hero{
+  position:relative;
+  padding:80px 40px 64px;
+  text-align:center;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--amarillo) 33%,var(--azul) 33% 66%,var(--rojo) 66%);
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% -10%,rgba(245,196,0,0.06) 0%,transparent 70%),
+    radial-gradient(ellipse 40% 40% at 15% 60%,rgba(192,17,31,0.07) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 40% at 85% 60%,rgba(0,48,135,0.1) 0%,transparent 60%);
+  pointer-events:none;
+}
+.hero-chip{
+  display:inline-block;
+  font-size:10px;font-weight:600;letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--amarillo);
+  background:rgba(245,196,0,0.08);
+  border:1px solid rgba(245,196,0,0.22);
+  padding:5px 16px;border-radius:100px;
+  margin-bottom:28px;
+}
+.hero h1{
+  font-family:'Fraunces',serif;
+  font-size:clamp(2.6rem,7vw,5.5rem);
+  font-weight:900;line-height:1.0;
+  letter-spacing:-0.03em;
+}
+.hero h1 em{color:var(--amarillo);font-style:italic;}
+.hero-sub{
+  margin-top:20px;
+  color:var(--muted);
+  font-size:1rem;line-height:1.65;
+  max-width:540px;margin-left:auto;margin-right:auto;
+}
+.hero-stats{
+  display:flex;justify-content:center;gap:56px;
+  margin-top:52px;padding-top:40px;
+  border-top:1px solid var(--border);
+}
+.stat-num{
+  font-family:'Fraunces',serif;
+  font-size:2.6rem;font-weight:900;
+  color:var(--amarillo);line-height:1;
+}
+.stat-label{font-size:0.72rem;color:var(--muted);margin-top:6px;letter-spacing:1px;text-transform:uppercase;}
+
+/* ─── CONTROLS ─── */
+.controls{
+  padding:32px 40px 0;
+  display:flex;flex-wrap:wrap;gap:12px;align-items:center;
+}
+.search-box{
+  flex:1;min-width:200px;position:relative;
+}
+.search-box input{
+  width:100%;
+  background:var(--bg3);
+  border:1px solid var(--border);
+  color:var(--text);
+  padding:11px 16px 11px 42px;
+  border-radius:10px;
+  font-size:0.88rem;
+  font-family:'IBM Plex Sans',sans-serif;
+  outline:none;transition:border-color 0.2s;
+}
+.search-box input:focus{border-color:rgba(245,196,0,0.35);}
+.search-box input::placeholder{color:var(--muted);}
+.search-icon{
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  color:var(--muted);font-size:0.85rem;pointer-events:none;
+}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;}
+.filt{
+  padding:9px 16px;border-radius:8px;
+  border:1px solid var(--border);
+  background:var(--bg3);color:var(--muted);
+  font-size:0.8rem;font-weight:500;
+  cursor:pointer;transition:all 0.18s;
+  font-family:'IBM Plex Sans',sans-serif;
+}
+.filt:hover{border-color:rgba(245,196,0,0.3);color:var(--text);}
+.filt.active{background:var(--amarillo);color:#111;border-color:var(--amarillo);font-weight:600;}
+
+/* ─── GRID ─── */
+.grid{
+  padding:24px 40px 80px;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
+  gap:18px;
+}
+
+/* ─── CARD ─── */
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:transform 0.22s,box-shadow 0.22s,border-color 0.22s;
+}
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 20px 60px rgba(0,0,0,0.45),0 0 0 1px rgba(245,196,0,0.12);
+  border-color:rgba(245,196,0,0.18);
+}
+.card-stripe{height:3px;width:100%;}
+.card-body{padding:22px;}
+.card-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px;}
+.avatar{
+  width:52px;height:52px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;flex-shrink:0;
+  font-weight:700;color:#111;
+  font-family:'Fraunces',serif;
+}
+.card-meta{flex:1;}
+.card-name{
+  font-family:'Fraunces',serif;
+  font-size:1.05rem;font-weight:600;line-height:1.2;
+}
+.card-partido{font-size:0.75rem;color:var(--muted);margin-top:4px;line-height:1.3;}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+.badge{
+  font-size:0.7rem;font-weight:600;
+  padding:3px 10px;border-radius:100px;
+  letter-spacing:0.03em;
+}
+.badge-izq{background:rgba(224,85,85,0.15);color:#e08080;border:1px solid rgba(224,85,85,0.25);}
+.badge-cen{background:rgba(85,152,224,0.15);color:#80b4e0;border:1px solid rgba(85,152,224,0.25);}
+.badge-der{background:rgba(85,184,160,0.15);color:#80c8b4;border:1px solid rgba(85,184,160,0.25);}
+.badge-out{background:rgba(176,126,224,0.15);color:#c8a0e0;border:1px solid rgba(176,126,224,0.25);}
+.badge-info{background:rgba(245,196,0,0.1);color:#d4a800;border:1px solid rgba(245,196,0,0.2);}
+.card-bio{
+  font-size:0.83rem;color:var(--muted);line-height:1.6;
+  margin-bottom:16px;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+.card-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;}
+.tag{
+  font-size:0.71rem;padding:3px 9px;border-radius:6px;
+  background:var(--bg3);border:1px solid var(--border);color:var(--muted);
+}
+.card-footer{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:14px;border-top:1px solid var(--border);
+}
+.doc-rating{display:flex;align-items:center;gap:6px;}
+.doc-label{font-size:0.7rem;color:var(--muted);letter-spacing:0.5px;}
+.dots{display:flex;gap:3px;}
+.dot{width:6px;height:6px;border-radius:50%;}
+.dot.on{background:var(--amarillo);}
+.dot.off{background:var(--bg3);border:1px solid var(--border);}
+.btn-ver{
+  font-size:0.75rem;font-weight:600;
+  padding:7px 14px;border-radius:8px;
+  background:rgba(245,196,0,0.1);color:var(--amarillo);
+  border:1px solid rgba(245,196,0,0.2);
+  cursor:pointer;transition:all 0.18s;
+  font-family:'IBM Plex Sans',sans-serif;
+}
+.btn-ver:hover{background:rgba(245,196,0,0.18);}
+.empty{
+  grid-column:1/-1;
+  text-align:center;padding:80px 40px;color:var(--muted);
+}
+.empty-icon{font-size:3rem;margin-bottom:16px;}
+
+/* ─── MODAL ─── */
+.modal-overlay{
+  position:fixed;inset:0;z-index:2000;
+  background:rgba(0,0,0,0.75);
+  backdrop-filter:blur(8px);
+  display:none;align-items:flex-start;justify-content:center;
+  padding:24px;overflow-y:auto;
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:20px;
+  width:100%;max-width:760px;
+  overflow:hidden;
+  margin:auto;
+}
+.modal-stripe{height:4px;}
+.modal-inner{padding:36px;}
+.modal-header{display:flex;align-items:flex-start;gap:18px;margin-bottom:28px;}
+.modal-avatar{
+  width:66px;height:66px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.8rem;font-weight:700;color:#111;
+  font-family:'Fraunces',serif;flex-shrink:0;
+}
+.modal-name{
+  font-family:'Fraunces',serif;
+  font-size:1.65rem;font-weight:900;line-height:1.15;
+}
+.modal-partido{font-size:0.85rem;color:var(--muted);margin-top:6px;}
+.modal-close{
+  margin-left:auto;background:none;border:none;
+  color:var(--muted);font-size:1.4rem;cursor:pointer;
+  padding:8px;border-radius:8px;transition:all 0.18s;flex-shrink:0;
+}
+.modal-close:hover{color:var(--text);background:var(--bg3);}
+
+.modal-tabs{
+  display:flex;gap:4px;
+  margin-bottom:28px;flex-wrap:wrap;
+}
+.mtab{
+  font-size:0.78rem;font-weight:500;
+  padding:8px 14px;border-radius:8px;
+  border:1px solid var(--border);
+  background:var(--bg3);color:var(--muted);
+  cursor:pointer;transition:all 0.18s;
+  font-family:'IBM Plex Sans',sans-serif;
+}
+.mtab:hover{color:var(--text);}
+.mtab.active{background:var(--amarillo);color:#111;border-color:var(--amarillo);font-weight:600;}
+
+.modal-tab-content{display:none;}
+.modal-tab-content.active{display:block;}
+
+.m-section{margin-bottom:24px;}
+.m-title{
+  font-size:0.68rem;font-weight:600;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:10px;
+  padding-bottom:8px;border-bottom:1px solid var(--border);
+}
+.m-text{font-size:0.88rem;color:var(--text);line-height:1.7;}
+.m-list{list-style:none;padding:0;}
+.m-list li{
+  font-size:0.85rem;color:var(--text);line-height:1.5;
+  padding:7px 0;border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-start;gap:10px;
+}
+.m-list li:last-child{border-bottom:none;}
+.m-list li::before{content:'—';color:var(--muted);flex-shrink:0;}
+.timeline{padding:0;}
+.tl-item{
+  display:flex;gap:16px;
+  padding:10px 0;border-bottom:1px solid var(--border);
+}
+.tl-item:last-child{border-bottom:none;}
+.tl-year{
+  font-family:'Fraunces',serif;font-size:0.8rem;font-weight:600;
+  color:var(--amarillo);min-width:50px;flex-shrink:0;padding-top:2px;
+}
+.tl-desc{font-size:0.84rem;color:var(--text);line-height:1.5;}
+.plan-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.plan-card{
+  background:var(--bg3);border-radius:10px;
+  padding:14px;border:1px solid var(--border);
+}
+.plan-topic{
+  font-size:0.72rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;
+  color:var(--amarillo);margin-bottom:6px;
+}
+.plan-detail{font-size:0.82rem;color:var(--text);line-height:1.55;}
+.controversy-box{
+  padding:14px 18px;border-radius:10px;
+  background:rgba(192,17,31,0.08);
+  border:1px solid rgba(192,17,31,0.2);
+  font-size:0.84rem;line-height:1.6;color:var(--text);
+  margin-bottom:12px;
+}
+.clean-box{
+  padding:14px 18px;border-radius:10px;
+  background:rgba(85,184,160,0.07);
+  border:1px solid rgba(85,184,160,0.2);
+  font-size:0.84rem;line-height:1.6;color:var(--text);
+}
+.vp-card{
+  display:flex;gap:14px;align-items:flex-start;
+  background:var(--bg3);border-radius:12px;
+  padding:16px;border:1px solid var(--border);
+}
+.vp-icon{
+  width:44px;height:44px;border-radius:10px;
+  background:rgba(245,196,0,0.1);border:1px solid rgba(245,196,0,0.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;flex-shrink:0;
+}
+.vp-name{font-family:'Fraunces',serif;font-size:1rem;font-weight:600;margin-bottom:4px;}
+.vp-detail{font-size:0.8rem;color:var(--muted);line-height:1.55;}
+.insight-box{
+  background:rgba(245,196,0,0.05);
+  border:1px solid rgba(245,196,0,0.18);
+  border-radius:10px;padding:16px;
+  font-size:0.86rem;line-height:1.65;color:var(--text);
+}
+
+/* ─── TEMATICO ─── */
+.tematico-wrap{padding:40px;}
+.tematico-header{
+  text-align:center;padding:48px 40px 40px;
+}
+.tematico-header h2{
+  font-family:'Fraunces',serif;
+  font-size:clamp(1.8rem,4vw,3rem);font-weight:900;
+  letter-spacing:-0.02em;
+  margin-bottom:12px;
+}
+.tematico-header p{color:var(--muted);font-size:0.95rem;line-height:1.6;max-width:560px;margin:0 auto;}
+.tema-nav{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
+  margin-bottom:32px;
+}
+.tema-btn{
+  padding:9px 18px;border-radius:10px;
+  border:1px solid var(--border);
+  background:var(--bg3);color:var(--muted);
+  font-size:0.82rem;font-weight:500;
+  cursor:pointer;transition:all 0.18s;
+  font-family:'IBM Plex Sans',sans-serif;
+}
+.tema-btn:hover{color:var(--text);}
+.tema-btn.active{background:var(--amarillo);color:#111;border-color:var(--amarillo);font-weight:600;}
+.tema-content{display:none;}
+.tema-content.active{display:block;}
+.tema-intro{
+  background:var(--bg3);border-radius:14px;
+  padding:22px 24px;border:1px solid var(--border);
+  margin-bottom:24px;
+}
+.tema-intro-label{
+  font-size:0.68rem;font-weight:600;letter-spacing:2px;
+  text-transform:uppercase;color:var(--amarillo);margin-bottom:10px;
+}
+.tema-intro-text{font-size:0.88rem;line-height:1.7;color:var(--text);}
+.grupos-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:12px;margin-bottom:28px;
+}
+.grupo-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:16px;
+}
+.grupo-label{
+  font-size:0.7rem;font-weight:600;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--amarillo);margin-bottom:8px;
+}
+.grupo-cands{
+  display:flex;flex-wrap:wrap;gap:6px;
+}
+.gcand{
+  font-size:0.75rem;padding:3px 9px;
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:100px;color:var(--text);
+}
+.cand-blocks{display:flex;flex-direction:column;gap:14px;}
+.cand-block{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;overflow:hidden;
+}
+.cand-block-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px;cursor:pointer;
+  transition:background 0.18s;
+}
+.cand-block-header:hover{background:var(--bg3);}
+.cand-block-name{
+  font-family:'Fraunces',serif;font-size:0.95rem;font-weight:600;
+}
+.cand-block-rating{
+  font-size:0.72rem;padding:3px 10px;border-radius:100px;
+  font-weight:600;
+}
+.r-alta{background:rgba(85,184,160,0.15);color:#80c8b4;border:1px solid rgba(85,184,160,0.25);}
+.r-muy-alta{background:rgba(85,152,224,0.15);color:#80b4e0;border:1px solid rgba(85,152,224,0.25);}
+.r-media{background:rgba(245,196,0,0.12);color:#d4a800;border:1px solid rgba(245,196,0,0.22);}
+.r-baja{background:rgba(192,17,31,0.12);color:#e07070;border:1px solid rgba(192,17,31,0.22);}
+.cand-block-body{
+  padding:0 18px;max-height:0;overflow:hidden;
+  transition:max-height 0.35s ease,padding 0.2s;
+}
+.cand-block-body.open{
+  padding:0 18px 18px;max-height:800px;
+}
+.cand-block-diag{
+  font-size:0.82rem;font-weight:600;color:var(--muted);
+  margin-bottom:8px;margin-top:4px;
+  text-transform:uppercase;letter-spacing:1px;font-size:0.7rem;
+}
+.cand-block-text{font-size:0.84rem;line-height:1.65;color:var(--text);margin-bottom:12px;}
+.cand-block-props{list-style:none;padding:0;}
+.cand-block-props li{
+  font-size:0.82rem;color:var(--text);
+  padding:5px 0;border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-start;gap:8px;
+}
+.cand-block-props li:last-child{border-bottom:none;}
+.cand-block-props li::before{content:'→';color:var(--amarillo);flex-shrink:0;}
+.conclusion-table{
+  width:100%;border-collapse:collapse;
+  margin-top:8px;
+}
+.conclusion-table th{
+  text-align:left;font-size:0.72rem;font-weight:600;
+  letter-spacing:1px;text-transform:uppercase;color:var(--muted);
+  padding:10px 14px;border-bottom:2px solid var(--border);
+}
+.conclusion-table td{
+  padding:10px 14px;font-size:0.83rem;
+  border-bottom:1px solid var(--border);vertical-align:top;
+}
+.conclusion-table tr:last-child td{border-bottom:none;}
+.conclusion-table td:first-child{color:var(--text);font-weight:500;}
+.conclusion-table td:last-child{color:var(--muted);}
+
+/* ─── REFERENCIAS ─── */
+.refs-wrap{padding:48px 40px 80px;}
+.refs-header{text-align:center;margin-bottom:44px;}
+.refs-header h2{
+  font-family:'Fraunces',serif;
+  font-size:clamp(1.8rem,4vw,3rem);font-weight:900;margin-bottom:12px;
+}
+.refs-header p{color:var(--muted);font-size:0.93rem;line-height:1.6;max-width:540px;margin:0 auto;}
+.refs-section{margin-bottom:40px;}
+.refs-section-title{
+  font-family:'Fraunces',serif;font-size:1.1rem;font-weight:600;
+  margin-bottom:16px;padding-bottom:10px;
+  border-bottom:2px solid var(--border);
+  display:flex;align-items:center;gap:10px;
+}
+.refs-section-title span{
+  font-size:0.7rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
+  padding:3px 10px;border-radius:100px;
+  background:rgba(245,196,0,0.1);color:var(--amarillo);
+  border:1px solid rgba(245,196,0,0.2);
+}
+.ref-item{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:12px 0;border-bottom:1px solid var(--border);
+}
+.ref-item:last-child{border-bottom:none;}
+.ref-num{
+  font-family:'Fraunces',serif;font-size:0.8rem;font-weight:600;
+  color:var(--amarillo);min-width:28px;flex-shrink:0;
+}
+.ref-content{flex:1;}
+.ref-domain{
+  font-size:0.75rem;font-weight:600;letter-spacing:0.5px;
+  color:var(--muted);margin-bottom:3px;text-transform:uppercase;
+}
+.ref-title{font-size:0.84rem;color:var(--text);line-height:1.45;margin-bottom:3px;}
+.ref-used{font-size:0.75rem;color:var(--muted);}
+.ref-url{
+  font-size:0.75rem;color:var(--amarillo);
+  text-decoration:none;word-break:break-all;
+  opacity:0.8;transition:opacity 0.15s;
+}
+.ref-url:hover{opacity:1;}
+
+/* ─── COMPARA RÁPIDA ─── */
+.calidad-wrap{padding:40px;}
+.calidad-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:12px;
+}
+.cal-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:18px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.cal-name{font-family:'Fraunces',serif;font-size:0.95rem;font-weight:600;}
+.cal-rating{
+  font-size:0.72rem;font-weight:600;
+  padding:4px 10px;border-radius:100px;align-self:flex-start;
+}
+.cal-bars{display:flex;flex-direction:column;gap:6px;}
+.cal-topic{display:flex;align-items:center;gap:8px;}
+.cal-topic-name{font-size:0.7rem;color:var(--muted);min-width:80px;}
+.cal-bar-bg{flex:1;height:4px;background:var(--bg3);border-radius:2px;}
+.cal-bar-fill{height:100%;border-radius:2px;background:var(--amarillo);transition:width 0.6s ease;}
+
+/* ─── FOOTER ─── */
+footer{
+  text-align:center;padding:40px;
+  border-top:1px solid var(--border);
+  color:var(--muted);font-size:0.78rem;line-height:1.8;
+}
+footer strong{color:var(--text);}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-14px);}to{opacity:1;transform:translateY(0);}}
+.hero > *{animation:fadeDown 0.6s ease both;}
+.grid .card{animation:fadeUp 0.4s ease both;}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:640px){
+  .hero{padding:60px 20px 48px;}
+  .controls{padding:24px 20px 0;}
+  .grid{padding:16px 20px 60px;}
+  .modal-inner{padding:24px 20px;}
+  .plan-row{grid-template-columns:1fr;}
+  .hero-stats{gap:28px;}
+  .tematico-wrap,.refs-wrap,.calidad-wrap{padding:24px 20px 60px;}
+  .topbar{padding:0 16px;}
+  .topbar-nav .nav-btn{padding:6px 10px;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<nav class="topbar">
+  <div class="topbar-brand">🇨🇴 <span>Vota</span>Consciente 2026</div>
+  <div class="topbar-nav">
+    <button class="nav-btn active" onclick="showSection('candidatos')">Candidatos</button>
+    <button class="nav-btn" onclick="showSection('tematico')">Por Tema</button>
+    <button class="nav-btn" onclick="showSection('comparar')">Calidad Documental</button>
+    <button class="nav-btn" onclick="showSection('referencias')">Referencias</button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     SECCIÓN 1: CANDIDATOS
+══════════════════════════════════════════ -->
+<section class="page-section active" id="sec-candidatos">
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-chip">Elecciones Presidenciales 2026</div>
+  <h1>Vota con<br><em>Conciencia</em></h1>
+  <p class="hero-sub">Perfiles verificados, planes de gobierno y análisis de todos los candidatos a la presidencia de Colombia. Información neutral, datos con fuente.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">9</div><div class="stat-label">Candidatos</div></div>
+    <div class="stat"><div class="stat-num">8</div><div class="stat-label">Temáticas</div></div>
+    <div class="stat"><div class="stat-num">+60</div><div class="stat-label">Fuentes</div></div>
+  </div>
+</div>
+
+<div class="controls">
+  <div class="search-box">
+    <span class="search-icon">⌕</span>
+    <input type="text" id="searchInput" placeholder="Buscar candidato, partido, propuesta..." oninput="filterCandidatos()">
+  </div>
+  <div class="filter-row">
+    <button class="filt active" data-f="todos" onclick="setFilter(this)">Todos</button>
+    <button class="filt" data-f="izquierda" onclick="setFilter(this)">Izquierda</button>
+    <button class="filt" data-f="centro" onclick="setFilter(this)">Centro</button>
+    <button class="filt" data-f="derecha" onclick="setFilter(this)">Derecha</button>
+    <button class="filt" data-f="outsider" onclick="setFilter(this)">Outsider</button>
+  </div>
+</div>
+
+<div class="grid" id="candidatosGrid"></div>
+
+</section>
+
+<!-- ══════════════════════════════════════════
+     SECCIÓN 2: TEMÁTICO
+══════════════════════════════════════════ -->
+<section class="page-section" id="sec-tematico">
+<div class="tematico-header" style="padding:60px 40px 32px;">
+  <div class="hero-chip">Análisis Comparativo</div>
+  <h2>¿Qué propone cada uno<br>sobre los temas que importan?</h2>
+  <p>Compara las posiciones de todos los candidatos en las ocho temáticas clave del país. Incluye diagnóstico, propuestas y calidad documental.</p>
+</div>
+
+<div class="tematico-wrap" style="padding-top:0;">
+<div class="tema-nav" id="temaNav"></div>
+<div id="temaContents"></div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SECCIÓN 3: CALIDAD DOCUMENTAL
+══════════════════════════════════════════ -->
+<section class="page-section" id="sec-comparar">
+<div style="padding:60px 40px 32px;text-align:center;">
+  <div class="hero-chip">Transparencia Programática</div>
+  <h2 style="font-family:'Fraunces',serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:900;margin-bottom:12px;">Calidad documental<br>por candidato</h2>
+  <p style="color:var(--muted);font-size:0.93rem;line-height:1.6;max-width:540px;margin:0 auto;">¿Cuánto ha desarrollado cada candidato sus propuestas por escrito? Este análisis mide la solidez de los programas de gobierno por tema — no su calidad política.</p>
+</div>
+<div class="calidad-wrap" style="padding-top:16px;">
+<div class="calidad-grid" id="calidadGrid"></div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SECCIÓN 4: REFERENCIAS
+══════════════════════════════════════════ -->
+<section class="page-section" id="sec-referencias">
+<div class="refs-wrap">
+  <div class="refs-header">
+    <div class="hero-chip">Transparencia Informativa</div>
+    <h2>Fuentes y Referencias</h2>
+    <p>Todas las fuentes utilizadas en esta guía, organizadas por sección. Consulta directamente la información original para verificar cualquier dato.</p>
+  </div>
+
+  <div class="refs-section">
+    <div class="refs-section-title">Perfiles de Candidatos <span>SECCIÓN 1</span></div>
+    <div class="ref-item"><div class="ref-num">1</div><div class="ref-content"><div class="ref-domain">Registraduría Nacional</div><div class="ref-title">Registro oficial de candidatos presidenciales 2026</div><div class="ref-used">Usado en: perfiles de Lizcano, Miguel Uribe, Roy Barreras</div><a href="https://wapp.registraduria.gov.co/electoral/2026/presidente-de-la-republica/registro-candidatos.html" target="_blank" class="ref-url">wapp.registraduria.gov.co/electoral/2026/...</a></div></div>
+    <div class="ref-item"><div class="ref-num">2</div><div class="ref-content"><div class="ref-domain">Senado de la República</div><div class="ref-title">Hojas de vida senadores – Portal Oficial</div><div class="ref-used">Usado en: Iván Cepeda, Paloma Valencia, Roy Barreras, Lizcano</div><a href="https://www.senado.gov.co" target="_blank" class="ref-url">www.senado.gov.co</a></div></div>
+    <div class="ref-item"><div class="ref-num">3</div><div class="ref-content"><div class="ref-domain">Tropicana FM</div><div class="ref-title">Estudios académicos de los candidatos presidenciales 2026</div><div class="ref-used">Usado en: educación de Paloma Valencia, Iván Cepeda, De la Espriella</div><a href="https://www.tropicanafm.com/2026/cuales-son-los-estudios-de-paloma-valencia-de-la-espriella-cepeda-y-demas-candidatos-presidenciales-466422.html" target="_blank" class="ref-url">tropicanafm.com/2026/estudios-candidatos...</a></div></div>
+    <div class="ref-item"><div class="ref-num">4</div><div class="ref-content"><div class="ref-domain">El País Colombia</div><div class="ref-title">Los 12 candidatos a la presidencia de Colombia y sus fórmulas vicepresidenciales</div><div class="ref-used">Usado en: contexto electoral general, fórmulas vicepresidenciales</div><a href="https://elpais.com/america-colombia/elecciones-presidenciales/2026-03-14/estos-son-los-12-candidatos-a-la-presidencia-de-colombia-y-sus-formulas-vicepresidenciales.html" target="_blank" class="ref-url">elpais.com/america-colombia/elecciones-presidenciales/2026...</a></div></div>
+    <div class="ref-item"><div class="ref-num">5</div><div class="ref-content"><div class="ref-domain">El País / Agencia Pi</div><div class="ref-title">Paloma Valencia elige a Juan Daniel Oviedo como fórmula vicepresidencial</div><div class="ref-used">Usado en: fórmula VP de Paloma Valencia</div><a href="https://elpais.com/america-colombia/2026-03-12/paloma-elige-a-juan-daniel-oviedo-como-formula-vicepresidencial-tras-varios-dias-de-suspenso.html" target="_blank" class="ref-url">elpais.com/america-colombia/2026-03-12/paloma-oviedo...</a></div></div>
+    <div class="ref-item"><div class="ref-num">6</div><div class="ref-content"><div class="ref-domain">Agencia Pi</div><div class="ref-title">Roy Barreras anuncia a Martha Lucía Zamora como fórmula vicepresidencial</div><div class="ref-used">Usado en: fórmula VP de Roy Barreras</div><a href="https://www.agenciapi.co/noticia/elecciones-2026/roy-barreras-anuncia-la-exfiscal-martha-lucia-zamora-como-su-formula-vicepresidencial" target="_blank" class="ref-url">agenciapi.co/noticia/elecciones-2026/roy-barreras...</a></div></div>
+    <div class="ref-item"><div class="ref-num">7</div><div class="ref-content"><div class="ref-domain">Noticias RCN</div><div class="ref-title">Mauricio Lizcano anuncia a Pedro de la Torre como su fórmula vicepresidencial</div><div class="ref-used">Usado en: fórmula VP de Mauricio Lizcano</div><a href="https://www.noticiasrcn.com/colombia/mauricio-lizcano-anuncia-a-pedro-de-la-torre-como-su-formula-vicepresidencial-1003688" target="_blank" class="ref-url">noticiasrcn.com/colombia/lizcano-pedro-de-la-torre...</a></div></div>
+    <div class="ref-item"><div class="ref-num">8</div><div class="ref-content"><div class="ref-domain">Colombia.com</div><div class="ref-title">Sergio Fajardo anuncia a Edna Bonilla como su fórmula vicepresidencial</div><div class="ref-used">Usado en: fórmula VP de Sergio Fajardo</div><a href="https://www.colombia.com/elecciones/2026/sergio-fajardo-anuncia-a-edna-bonilla-como-su-formula-vicepresidencial-573277" target="_blank" class="ref-url">colombia.com/elecciones/2026/fajardo-edna-bonilla...</a></div></div>
+    <div class="ref-item"><div class="ref-num">9</div><div class="ref-content"><div class="ref-domain">Wikipedia / Senado</div><div class="ref-title">Perfiles biográficos: Sergio Fajardo, Roy Barreras, Mauricio Lizcano</div><div class="ref-used">Usado en: trayectorias políticas, educación</div><a href="https://es.wikipedia.org/wiki/Sergio_Fajardo" target="_blank" class="ref-url">es.wikipedia.org/wiki/Sergio_Fajardo · Roy_Barreras · Mauricio_Lizcano</a></div></div>
+    <div class="ref-item"><div class="ref-num">10</div><div class="ref-content"><div class="ref-domain">Dignidad y Compromiso</div><div class="ref-title">Sitio oficial de campaña de Sergio Fajardo</div><div class="ref-used">Usado en: plan de gobierno Fajardo, propuestas educación e innovación</div><a href="https://dignidadycompromiso.co" target="_blank" class="ref-url">dignidadycompromiso.co</a></div></div>
+    <div class="ref-item"><div class="ref-num">11</div><div class="ref-content"><div class="ref-domain">Paloma Valencia – Sitio oficial</div><div class="ref-title">Propuestas de campaña – Paloma Valencia 2026</div><div class="ref-used">Usado en: plan de gobierno, seguridad, economía de Paloma Valencia</div><a href="https://palomavalencia.com/propuestas.html" target="_blank" class="ref-url">palomavalencia.com/propuestas.html</a></div></div>
+    <div class="ref-item"><div class="ref-num">12</div><div class="ref-content"><div class="ref-domain">Claudia López – Programa Oficial</div><div class="ref-title">Programa de Gobierno Claudia López 2026 (PDF)</div><div class="ref-used">Usado en: todos los temas de Claudia López – es su fuente más completa</div><a href="https://claudia-lopez.com/wp-content/uploads/2026/02/Programa-de-Gobierno-Claudia-Lopez.pdf" target="_blank" class="ref-url">claudia-lopez.com/programa-de-gobierno-2026.pdf</a></div></div>
+    <div class="ref-item"><div class="ref-num">13</div><div class="ref-content"><div class="ref-domain">Procuraduría / Contraloría / Rama Judicial</div><div class="ref-title">Registros de investigaciones y sanciones públicas</div><div class="ref-used">Usado en: expedientes legales de todos los candidatos (recomendado consultar directamente)</div><a href="https://www.procuraduria.gov.co" target="_blank" class="ref-url">procuraduria.gov.co · contraloria.gov.co · ramajudicial.gov.co</a></div></div>
+  </div>
+
+  <div class="refs-section">
+    <div class="refs-section-title">Análisis Temáticos <span>SECCIÓN 2</span></div>
+    <div class="ref-item"><div class="ref-num">14</div><div class="ref-content"><div class="ref-domain">Infobae Colombia</div><div class="ref-title">Propuestas de seguridad y fuerza pública: ejes, diferencias y contexto (mayo 2026)</div><div class="ref-used">Usado en: tema Seguridad – comparativa De la Espriella, Valencia, López</div><a href="https://www.infobae.com/colombia/2026/05/06/propuestas-de-los-candidatos-presidenciales-sobre-seguridad-y-fuerza-publica-ejes-diferencias-y-contexto/" target="_blank" class="ref-url">infobae.com/colombia/2026/05/06/seguridad-candidatos...</a></div></div>
+    <div class="ref-item"><div class="ref-num">15</div><div class="ref-content"><div class="ref-domain">Infobae Colombia / Bogotá Cómo Vamos</div><div class="ref-title">¿Qué proponen en materia de seguridad los candidatos? Análisis de programas (mayo 2026)</div><div class="ref-used">Usado en: tema Seguridad – análisis de Paloma Valencia y Fajardo</div><a href="https://www.infobae.com/colombia/2026/05/16/elecciones-presidenciales-colombia-2026-que-proponen-en-materia-de-seguridad-los-candidatos-bogota-como-vamos-analizo-programas/" target="_blank" class="ref-url">infobae.com/colombia/2026/05/16/seguridad-bogota-como-vamos...</a></div></div>
+    <div class="ref-item"><div class="ref-num">16</div><div class="ref-content"><div class="ref-domain">Reuters</div><div class="ref-title">Colombia's outsider candidate De la Espriella vows military crackdown (Feb 2026)</div><div class="ref-used">Usado en: seguridad, economía, educación y paz de Abelardo De la Espriella</div><a href="https://www.reuters.com/world/americas/colombias-outsider-candidate-de-la-espriella-vows-military-crackdown-boost-2026-02-11/" target="_blank" class="ref-url">reuters.com/world/americas/de-la-espriella-military-crackdown-2026...</a></div></div>
+    <div class="ref-item"><div class="ref-num">17</div><div class="ref-content"><div class="ref-domain">El Colombiano</div><div class="ref-title">Propuestas económicas de los candidatos presidenciales 2026</div><div class="ref-used">Usado en: tema Economía – Valencia, salud</div><a href="https://www.elcolombiano.com/negocios/elecciones-propuestas-economicas-candidatos-presidenciales-2026-HC34632713" target="_blank" class="ref-url">elcolombiano.com/negocios/propuestas-economicas-2026...</a></div></div>
+    <div class="ref-item"><div class="ref-num">18</div><div class="ref-content"><div class="ref-domain">RCN Radio – Newsroom</div><div class="ref-title">Elecciones presidenciales 2026: principales propuestas de cada candidato</div><div class="ref-used">Usado en: temas Economía, Salud, Educación, Paz, Innovación – múltiples candidatos</div><a href="https://newsroom.rcnradio.com/colombia/elecciones-presidenciales-2026-en-colombia-estas-son-las-principales-propuestas-de-cada-candidato" target="_blank" class="ref-url">newsroom.rcnradio.com/colombia/propuestas-candidatos-2026...</a></div></div>
+    <div class="ref-item"><div class="ref-num">19</div><div class="ref-content"><div class="ref-domain">LLYC Global</div><div class="ref-title">Escenarios de gobierno: candidatos presidenciales 2026</div><div class="ref-used">Usado en: análisis estratégico de Cepeda, Murillo, Fajardo en temas de paz, economía e innovación</div><a href="https://llyc.global/ideas/escenarios-de-gobierno-candidatos-presidenciales-2026/" target="_blank" class="ref-url">llyc.global/ideas/escenarios-de-gobierno-candidatos-2026...</a></div></div>
+    <div class="ref-item"><div class="ref-num">20</div><div class="ref-content"><div class="ref-domain">El País de Cali</div><div class="ref-title">Megacárceles y vías de última generación: propuestas de los candidatos a la presidencia</div><div class="ref-used">Usado en: seguridad de Iván Cepeda, planes de gobierno</div><a href="https://www.elpais.com.co/elecciones/megacarceles-y-vias-de-ultima-generacion-estas-son-las-principales-propuestas-de-los-candidatos-a-la-presidencia-2429.html" target="_blank" class="ref-url">elpais.com.co/elecciones/megacarceles-propuestas-candidatos...</a></div></div>
+    <div class="ref-item"><div class="ref-num">21</div><div class="ref-content"><div class="ref-domain">Colombia.com – Elecciones 2026</div><div class="ref-title">Perfiles y candidatos presidenciales 2026</div><div class="ref-used">Usado en: contexto general de Lizcano, Murillo, y múltiples candidatos en secciones temáticas</div><a href="https://www.colombia.com/elecciones/2026/candidatos/" target="_blank" class="ref-url">colombia.com/elecciones/2026/candidatos/</a></div></div>
+    <div class="ref-item"><div class="ref-num">22</div><div class="ref-content"><div class="ref-domain">MinTIC</div><div class="ref-title">Ministerio TIC – Gestión y programas de Mauricio Lizcano</div><div class="ref-used">Usado en: trayectoria y propuestas de innovación de Lizcano</div><a href="https://www.mintic.gov.co" target="_blank" class="ref-url">mintic.gov.co</a></div></div>
+    <div class="ref-item"><div class="ref-num">23</div><div class="ref-content"><div class="ref-domain">PNUD Colombia</div><div class="ref-title">Agenda de desarrollo sostenible – referencias de Luis Gilberto Murillo</div><div class="ref-used">Usado en: perfil ambiental de Murillo</div><a href="https://www.pnud.org/es/colombia" target="_blank" class="ref-url">pnud.org/es/colombia</a></div></div>
+    <div class="ref-item"><div class="ref-num">24</div><div class="ref-content"><div class="ref-domain">El Tiempo / El Espectador</div><div class="ref-title">Cobertura general elecciones Colombia 2026</div><div class="ref-used">Usado en: controversias y contexto electoral de múltiples candidatos</div><a href="https://www.eltiempo.com/politica/elecciones-colombia-2026" target="_blank" class="ref-url">eltiempo.com · elespectador.com – cobertura 2026</a></div></div>
+    <div class="ref-item"><div class="ref-num">25</div><div class="ref-content"><div class="ref-domain">Cancillería de Colombia</div><div class="ref-title">Registro de embajadores y funcionarios diplomáticos</div><div class="ref-used">Usado en: trayectoria de Roy Barreras como embajador en Reino Unido</div><a href="https://www.cancilleria.gov.co" target="_blank" class="ref-url">cancilleria.gov.co</a></div></div>
+    <div class="ref-item"><div class="ref-num">26</div><div class="ref-content"><div class="ref-domain">Centro Democrático</div><div class="ref-title">Sitio oficial del partido – ideología y candidatura Paloma Valencia</div><div class="ref-used">Usado en: perfil partido de Paloma Valencia</div><a href="https://www.centrodemocratico.com" target="_blank" class="ref-url">centrodemocratico.com</a></div></div>
+    <div class="ref-item"><div class="ref-num">27</div><div class="ref-content"><div class="ref-domain">Pacto Histórico</div><div class="ref-title">Sitio oficial de la coalición – candidatura de Iván Cepeda</div><div class="ref-used">Usado en: partido, plan de gobierno y logros de Iván Cepeda</div><a href="https://www.pactohistorico.com.co" target="_blank" class="ref-url">pactohistorico.com.co</a></div></div>
+    <div class="ref-item"><div class="ref-num">28</div><div class="ref-content"><div class="ref-domain">Roy Barreras – Sitio oficial</div><div class="ref-title">Campaña presidencial 2026 – programa y fórmula</div><div class="ref-used">Usado en: plan de gobierno y contexto electoral de Roy Barreras</div><a href="https://www.roybarreras.com" target="_blank" class="ref-url">roybarreras.com</a></div></div>
+  </div>
+
+  <div class="refs-section">
+    <div class="refs-section-title">Nota Metodológica <span>METODOLOGÍA</span></div>
+    <div style="background:var(--bg3);border-radius:12px;padding:20px;border:1px solid var(--border);">
+      <p style="font-size:0.85rem;line-height:1.75;color:var(--text);">
+        Esta guía consolida información de dos informes de investigación elaborados con fuentes públicas verificadas. La <strong>calidad documental</strong> (Muy Alta / Alta / Media / Baja) no refleja calidad de las propuestas políticas, sino el nivel de desarrollo y publicación formal de los programas de gobierno.<br><br>
+        Se aplica la distinción metodológica entre <strong>denuncia, investigación y condena</strong> en la sección de controversias. Los expedientes judiciales se recomienda verificar directamente en Procuraduría, Contraloría y Rama Judicial.<br><br>
+        Información recopilada hasta mayo de 2026. Datos pueden haber cambiado posteriormente.
+      </p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════ MODAL ══════════ -->
+<div class="modal-overlay" id="modal" onclick="closeModalIf(event)">
+  <div class="modal" id="modalBox">
+    <div class="modal-stripe" id="modalStripe"></div>
+    <div class="modal-inner">
+      <div class="modal-header">
+        <div class="modal-avatar" id="mAvatar"></div>
+        <div>
+          <div class="modal-name" id="mName"></div>
+          <div class="modal-partido" id="mPartido"></div>
+        </div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-tabs" id="mTabs"></div>
+      <div id="mContents"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong>VotaConsciente 2026</strong> — Herramienta ciudadana de información electoral independiente.<br>
+  No promueve ningún candidato. Toda la información tiene fuente verificable. Consulta las referencias para profundizar.<br>
+  Información consolidada a mayo de 2026.
+</footer>
+
+<script>
+// ══════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════
+
+const CANDIDATOS = [
+  {
+    id:'cepeda',
+    nombre:'Iván Cepeda Castro',
+    partido:'Pacto Histórico',
+    tendencia:'izquierda',
+    color:'#e05555',
+    initials:'IC',
+    bio:'Senador, defensor de derechos humanos y figura histórica de la izquierda colombiana. Candidato del Pacto Histórico con amplia trayectoria en víctimas, memoria histórica y control político.',
+    tags:['Derechos humanos','Paz','Justicia social','Educación pública'],
+    educacion:['Estudios de Filosofía – institución en Sofía, Bulgaria','Maestría en Derecho Internacional Humanitario – Francia'],
+    timeline:[
+      {year:'–',desc:'Representante a la Cámara'},
+      {year:'–',desc:'Senador de la República'},
+      {year:'–',desc:'Referente nacional en derechos humanos y víctimas del conflicto'},
+      {year:'2022',desc:'Figura destacada del Pacto Histórico durante gobierno Petro'},
+    ],
+    privados:['Activista de derechos humanos','Conferencista y promotor de memoria histórica'],
+    proyectos:['Trabajo legislativo sobre víctimas y memoria histórica','Debates de control político de alto impacto','Implementación de acuerdos de paz'],
+    plan:{
+      Economía:'Reducción de desigualdad, mayor presencia estatal, redistribución y desarrollo rural',
+      Salud:'Fortalecimiento de la red pública, atención primaria preventiva, cobertura territorial ampliada',
+      Educación:'Fortalecer educación pública, universalizar acceso, reducir brechas regionales, incrementar inversión estatal',
+      Seguridad:'Implementación integral del Acuerdo de Paz, protección de líderes sociales, desarrollo rural, fortalecimiento institucional regional',
+      'Medio Ambiente':'Protección de ecosistemas estratégicos, lucha contra minería ilegal, conservación asociada a desarrollo social',
+      Corrupción:'Fortalecimiento institucional, control ciudadano, transparencia presupuestal, participación social',
+      Paz:'Implementación integral del Acuerdo, PDET, sustitución de economías ilícitas, justicia transicional',
+      Innovación:'Ciencia aplicada al desarrollo social, tecnología para inclusión',
+    },
+    controversias:'Ha sido objeto de controversias políticas a lo largo de su carrera. No registra condenas penales firmes relacionadas con su actividad política según información pública.',
+    vp:{nombre:'Aída Marina Quilcué',desc:'Lideresa indígena nasa, Senadora de la República. Defensora de derechos de comunidades indígenas. Trayectoria en consejería indígena y el Senado.'},
+    fortalezas:['Base electoral consolidada en sectores de izquierda','Liderazgo en encuestas recientes','Trayectoria en derechos humanos'],
+    debilidades:['Alta polarización','Resistencia en sectores de centro y derecha'],
+    docRating:'Alta',
+    calidad:{Seguridad:4,Economía:4,Salud:4,Educación:4,'M. Ambiente':4,Corrupción:4,Paz:5,Innovación:3},
+    insight:'Su propuesta busca una "paz positiva": no solo silenciar las armas sino transformar las condiciones que generan violencia. La paz aparece como eje transversal de gobierno, no como política sectorial.',
+  },
+  {
+    id:'delaespriella',
+    nombre:'Abelardo de la Espriella',
+    partido:'Defensores de la Patria',
+    tendencia:'derecha',
+    color:'#55b8a0',
+    initials:'AE',
+    bio:'Abogado penalista de alto perfil, reconocido nacionalmente por casos mediáticos. Candidato de Defensores de la Patria sin experiencia previa en cargos de elección popular.',
+    tags:['Seguridad','Orden público','Inversión privada','Derecho penal'],
+    educacion:['Abogado – Universidad Sergio Arboleda','Especialización en Ciencias Penales y Criminológicas – Universidad Externado','Estudios de maestría en Derecho'],
+    timeline:[
+      {year:'–',desc:'Fundador y director de firma jurídica propia'},
+      {year:'–',desc:'Abogado litigante de alto perfil en casos mediáticos'},
+      {year:'2026',desc:'Candidato presidencial por Defensores de la Patria'},
+    ],
+    privados:['Director de firma de abogados','Litigante especializado en derecho penal','Analista y comentarista en medios'],
+    proyectos:['Participación frecuente en debates públicos sobre justicia y seguridad','Casos penales de impacto nacional'],
+    plan:{
+      Economía:'Reducción de cargas regulatorias, incentivos a la inversión privada, protección de propiedad privada',
+      Salud:'Mejorar eficiencia estatal, garantizar prestación de servicios (menor desarrollo programático)',
+      Educación:'Tema de baja prioridad relativa – referencias generales sin mayor desarrollo',
+      Seguridad:'Recuperación militar de territorios, fortalecimiento de inteligencia, respaldo político explícito a FF.MM., endurecimiento de respuesta estatal',
+      'Medio Ambiente':'Subordinado al crecimiento económico – escasas propuestas específicas',
+      Corrupción:'Endurecimiento de sanciones, mayor capacidad investigativa',
+      Paz:'Derrota de estructuras criminales, fortalecimiento militar, recuperación del control territorial',
+      Innovación:'Menciones ligadas principalmente a seguridad e inteligencia',
+    },
+    controversias:'Declaraciones públicas altamente polémicas. Fuertes críticas desde sectores de izquierda. No registra condenas penales relacionadas con su actividad política.',
+    vp:{nombre:'José Manuel Restrepo Abondano',desc:'Economista. Exministro de Hacienda y Exministro de Comercio. Experiencia en gestión pública nacional y política económica.'},
+    fortalezas:['Alto reconocimiento público','Crecimiento en encuestas recientes','Perfil de "outsider" atractivo para electores anti-establishment'],
+    debilidades:['Falta de experiencia en cargos de elección popular','Alto nivel de polarización','Menor profundidad programática documentada'],
+    docRating:'Media-Baja',
+    calidad:{Seguridad:3,Economía:3,Salud:1,Educación:1,'M. Ambiente':1,Corrupción:1,Paz:3,Innovación:1},
+    insight:'Es posiblemente el candidato con el programa de seguridad más agresivo. Sin embargo, en economía, educación y medio ambiente la información disponible es predominantemente discursiva, sin documentación técnica detallada.',
+  },
+  {
+    id:'lizcano',
+    nombre:'Mauricio Lizcano',
+    partido:'Coalición F.A.M.I.L.I.A.',
+    tendencia:'centro',
+    color:'#5598e0',
+    initials:'ML',
+    bio:'Abogado, exministro TIC, expresidente del Senado y exdirector del DAPRE. Perfil técnico con énfasis en tecnología, digitalización del Estado y modernización. Candidato de la coalición F.A.M.I.L.I.A.',
+    tags:['Tecnología','Innovación','Gobierno digital','Descentralización'],
+    educacion:['Abogado – Universidad del Rosario','Especialización en Gerencia y Gobierno Públicos – Universidad Externado','Master in Public Administration (MPA) – Harvard University','MBA – MIT (Massachusetts Institute of Technology)'],
+    timeline:[
+      {year:'–',desc:'Representante a la Cámara de Colombia'},
+      {year:'–',desc:'Senador de la República'},
+      {year:'2016',desc:'Presidente del Senado (2016–2017)'},
+      {year:'2022',desc:'Director del DAPRE – Presidencia de la República'},
+      {year:'2023',desc:'Ministro TIC (2023–2025)'},
+      {year:'2026',desc:'Candidato presidencial por coalición F.A.M.I.L.I.A.'},
+    ],
+    privados:['Conferencista en innovación y transformación digital','Consultor post-gobierno'],
+    proyectos:['Impulso a conectividad y gobierno digital como ministro TIC','Estrategias de transformación digital','Modernización de procesos legislativos como presidente del Senado'],
+    plan:{
+      Economía:'Emprendimientos de base tecnológica, digitalización de procesos productivos, economía digital',
+      Salud:'Historia clínica digital, interoperabilidad, telemedicina, transformación tecnológica del sistema',
+      Educación:'Competencias digitales, programación, tecnología educativa, innovación',
+      Seguridad:'Gobierno digital, analítica de datos, interoperabilidad institucional, tecnologías predictivas',
+      'Medio Ambiente':'Monitoreo ambiental digital, tecnología para conservación, innovación productiva sostenible',
+      Corrupción:'Gobierno digital, automatización de trámites, datos abiertos – reducir oportunidades mediante tecnología',
+      Paz:'La paz aparece asociada a modernización estatal y desarrollo tecnológico (no como eje central)',
+      Innovación:'Inteligencia artificial aplicada al sector público, conectividad nacional, economía digital (eje central de campaña)',
+    },
+    controversias:'Críticas por haber participado tanto en gobiernos anteriores como en el gobierno Petro, interpretado como cambios de alineación. No registra condenas penales en las fuentes revisadas.',
+    vp:{nombre:'Pedro Luis de la Torre Márquez',desc:'Investigador científico. Vinculado a Harvard. Ha trabajado en investigación aplicada a personas con discapacidad auditiva. Sustituyó a Adriana María Ramírez como fórmula oficial.'},
+    fortalezas:['Amplia experiencia legislativa y ministerial','Perfil técnico diferenciado','Conocimiento del Estado desde adentro'],
+    debilidades:['Menor estructura electoral que partidos tradicionales','Necesidad de mayor reconocimiento nacional','Poca documentación programática formal pública'],
+    docRating:'Media-Alta',
+    calidad:{Seguridad:3,Economía:3,Salud:3,Educación:3,'M. Ambiente':3,Corrupción:3,Paz:1,Innovación:4},
+    insight:'Es el candidato cuya identidad política está más asociada a tecnología. La innovación no es una propuesta adicional sino el eje estructurante de su proyecto de país — "Colombia Real" con énfasis en digitalización.',
+  },
+  {
+    id:'uribe',
+    nombre:'Miguel Uribe Londoño',
+    partido:'Partido Demócrata Colombiano',
+    tendencia:'derecha',
+    color:'#55b8a0',
+    initials:'MU',
+    bio:'Empresario, conferencista y dirigente político. Candidato inscrito ante la Registraduría con perfil de outsider empresarial. Sin antecedentes en cargos de elección popular o puestos nacionales.',
+    tags:['Empresa privada','Emprendimiento','Seguridad','Empleo'],
+    educacion:['Información académica pendiente de verificación documental pública completa'],
+    timeline:[
+      {year:'–',desc:'Actividad empresarial y liderazgo en movimientos cívicos'},
+      {year:'2026',desc:'Candidato presidencial por Partido Demócrata Colombiano'},
+    ],
+    privados:['Empresario','Conferencista','Promotor de iniciativas de desarrollo económico'],
+    proyectos:['Promoción del sector privado como motor de crecimiento','Iniciativas de emprendimiento y generación de empleo'],
+    plan:{
+      Economía:'Fortalecimiento del sector empresarial, impulso a la inversión, incentivos productivos',
+      Salud:'Preservar y fortalecer el sistema actual, ajustes administrativos, mejorar oportunidad de atención',
+      Educación:'Fortalecer estándares de calidad, mejorar desempeño académico, vinculación laboral',
+      Seguridad:'Recuperación del monopolio estatal de la fuerza, fortalecimiento militar, combate al narcotráfico',
+      'Medio Ambiente':'Aprovechamiento responsable de recursos, desarrollo energético, fortalecimiento institucional',
+      Corrupción:'Fortalecimiento de organismos de control, mayor vigilancia administrativa',
+      Paz:'Recuperación territorial, combate al narcotráfico, fortalecimiento institucional',
+      Innovación:'Emprendimiento, modernización productiva, digitalización',
+    },
+    controversias:'No se identifican controversias judiciales de alto perfil. La información disponible sobre su trayectoria pública es limitada respecto a otros candidatos.',
+    vp:{nombre:'Luisa Fernanda Villegas',desc:'Confirmada como fórmula vicepresidencial inscrita oficialmente ante la Registraduría.'},
+    fortalezas:['Perfil de outsider empresarial','Discurso orientado al empleo y economía'],
+    debilidades:['Menor reconocimiento nacional','Escasa documentación programática','Sin experiencia en cargos públicos'],
+    docRating:'Media',
+    calidad:{Seguridad:3,Economía:3,Salud:2,Educación:2,'M. Ambiente':2,Corrupción:2,Paz:2,Innovación:2},
+    insight:'Candidato de derecha empresarial con un perfil de outsider que compite con De la Espriella por el mismo electorado. Comparte gran parte del diagnóstico de Valencia en seguridad y economía pero con menor desarrollo programático público.',
+  },
+  {
+    id:'valencia',
+    nombre:'Paloma Valencia Laserna',
+    partido:'Centro Democrático',
+    tendencia:'derecha',
+    color:'#55b8a0',
+    initials:'PV',
+    bio:'Abogada, filósofa, escritora y senadora desde 2014. Candidata del Centro Democrático tras ganar la Gran Consulta por Colombia. Figura clave del uribismo con alta visibilidad nacional.',
+    tags:['Seguridad','Inversión privada','Fuerza Pública','Reforma institucional'],
+    educacion:['Derecho – Universidad de los Andes','Filosofía – Universidad de los Andes','Especialización en Economía – Universidad de los Andes','Maestría en Escritura Creativa – New York University (NYU)'],
+    timeline:[
+      {year:'2014',desc:'Elegida Senadora de la República'},
+      {year:'2014',desc:'Vocera nacional del Centro Democrático'},
+      {year:'–',desc:'Integrante de múltiples comisiones legislativas'},
+      {year:'2026',desc:'Candidata presidencial – ganadora Gran Consulta por Colombia'},
+    ],
+    privados:['Escritora publicada','Columnista de opinión','Analista política y conferencista'],
+    proyectos:['Debates de control político en seguridad, justicia y economía','Defensa del ideario político del expresidente Álvaro Uribe','Proyectos legislativos en seguridad y economía'],
+    plan:{
+      Economía:'Reducción de impuestos, impulso al emprendimiento, apertura a inversión, simplificación tributaria',
+      Salud:'Preservar aseguramiento, mejorar eficiencia, fortalecer competencia, garantizar sostenibilidad financiera',
+      Educación:'Calidad educativa, formación técnica, competencias laborales, participación empresarial',
+      Seguridad:'Incremento del pie de fuerza, drones, inteligencia artificial, erradicación forzada, reforma del sistema penal',
+      'Medio Ambiente':'Aprovechamiento de recursos naturales, seguridad energética, regulación ambiental eficiente',
+      Corrupción:'Endurecimiento de sanciones, mayor control fiscal, transparencia administrativa',
+      Paz:'Recuperación del control territorial, fortalecimiento militar, revisión crítica de negociaciones, lucha contra narcotráfico',
+      Innovación:'Transformación empresarial, tecnología productiva, innovación privada, modernización estatal',
+    },
+    controversias:'Críticas por posiciones asociadas al uribismo. Debates relacionados con el Acuerdo de Paz y la JEP. No se identifican condenas penales relacionadas con ejercicio de funciones públicas.',
+    vp:{nombre:'Juan Daniel Oviedo Arango',desc:'Economista. Doctorado en Economía – Universidad de Toulouse. Exdirector del DANE (2018–2022), Concejal de Bogotá (2024–2026). Perfil técnico con énfasis en estadística y política pública.'},
+    fortalezas:['Base electoral uribista consolidada','Alto reconocimiento nacional','Estructura partidista fuerte','Fórmula VP con perfil técnico'],
+    debilidades:['Alta polarización','Rechazo en sectores de izquierda y centro progresista'],
+    docRating:'Alta',
+    calidad:{Seguridad:5,Economía:4,Salud:4,Educación:4,'M. Ambiente':3,Corrupción:4,Paz:4,Innovación:3},
+    insight:'Tiene el programa de seguridad más estructurado de la derecha, con propuestas relativamente concretas y medibles. En economía representa la corriente liberal-conservadora clásica. Fórmula VP con Oviedo equilibra el perfil con expertise técnica.',
+  },
+  {
+    id:'fajardo',
+    nombre:'Sergio Fajardo Valderrama',
+    partido:'Dignidad y Compromiso',
+    tendencia:'centro',
+    color:'#5598e0',
+    initials:'SF',
+    bio:'Matemático, exalcalde de Medellín, exgobernador de Antioquia y excandidato presidencial. Figura de centro con alta experiencia ejecutiva comprobada y propuesta basada en educación como motor de transformación.',
+    tags:['Educación','Anticorrupción','Centro','Innovación'],
+    educacion:['Doctor en Matemáticas – University of Wisconsin-Madison (EE.UU.)','Matemático – Universidad de Antioquia'],
+    timeline:[
+      {year:'2004',desc:'Alcalde de Medellín – transformación urbana emblemática'},
+      {year:'2012',desc:'Gobernador de Antioquia'},
+      {year:'2018',desc:'Candidato presidencial – tercera fuerza'},
+      {year:'2022',desc:'Candidato presidencial – consulta Centro Esperanza'},
+      {year:'2026',desc:'Candidato presidencial por Dignidad y Compromiso'},
+    ],
+    privados:['Matemático y académico','Conferencista nacional e internacional','Analista y autor de propuestas de política pública'],
+    proyectos:['Transformación urbana de Medellín – Metrocable, Parques Biblioteca, Urbanismo Social','Gobernación de Antioquia con enfoque en educación e innovación','Programa "Medellín la más Educada"'],
+    plan:{
+      Economía:'Productividad, innovación, capital humano, desarrollo regional – modelo de centro orientado a competitividad de largo plazo',
+      Salud:'Atención primaria fortalecida, prevención, salud mental, cobertura rural, mejor coordinación institucional',
+      Educación:'Cobertura universal, calidad, formación docente, educación rural, articulación con empleo, ciencia e innovación',
+      Seguridad:'Fortalecer policía, expandir Gaula, intervención social focalizada, programas para jóvenes',
+      'Medio Ambiente':'Transición energética, educación ambiental, ciencia aplicada, gestión sostenible del agua',
+      Corrupción:'Transparencia, rendición de cuentas, mérito en administración pública, fortalecimiento institucional',
+      Paz:'Implementación responsable de acuerdos, fortalecimiento institucional, educación para territorios vulnerables, prevención del reclutamiento',
+      Innovación:'Ciencia, investigación, desarrollo tecnológico, innovación empresarial, formación de talento',
+    },
+    controversias:'Dificultad histórica para consolidar grandes maquinarias políticas. Cuestionamientos por no haber llegado al poder en dos ciclos presidenciales anteriores. Sin controversias judiciales de alto perfil.',
+    vp:{nombre:'Edna Bonilla',desc:'Confirmada como fórmula vicepresidencial. Perfil complementario al de Fajardo.'},
+    fortalezas:['Experiencia ejecutiva comprobada en ciudad y departamento','Perfil técnico y académico sólido','Baja polarización relativa','Reconocimiento nacional e internacional'],
+    debilidades:['Dificultad histórica para consolidar grandes maquinarias políticas','Competencia fuerte por el voto de centro'],
+    docRating:'Muy Alta',
+    calidad:{Seguridad:4,Economía:4,Salud:4,Educación:5,'M. Ambiente':4,Corrupción:4,Paz:4,Innovación:4},
+    insight:'Posiblemente el candidato con mayor tradición programática en educación y anticorrupción. Su propuesta combina elementos coercitivos y preventivos en seguridad. Históricamente consistente pero con dificultad de consolidar victorias electorales.',
+  },
+  {
+    id:'barreras',
+    nombre:'Roy Leonardo Barreras',
+    partido:'Frente por la Vida',
+    tendencia:'centro',
+    color:'#5598e0',
+    initials:'RB',
+    bio:'Médico cirujano y político. Exsenador, expresidente del Senado y exembajador en el Reino Unido. Ganó la consulta Frente por la Vida. Amplia experiencia legislativa y diplomática.',
+    tags:['Institucionalidad','Reforma política','Diplomacia','Salud'],
+    educacion:['Médico Cirujano – Universidad Nacional de Colombia'],
+    timeline:[
+      {year:'–',desc:'Representante a la Cámara'},
+      {year:'–',desc:'Senador de la República – varios períodos'},
+      {year:'–',desc:'Presidente del Senado'},
+      {year:'2022',desc:'Embajador de Colombia ante el Reino Unido'},
+      {year:'2026',desc:'Candidato presidencial – Frente por la Vida'},
+    ],
+    privados:['Médico cirujano','Conferencista','Analista político'],
+    proyectos:['Presidencia del Congreso – construcción de acuerdos legislativos','Gestión diplomática como embajador','Participación en procesos legislativos de alcance nacional'],
+    plan:{
+      Economía:'Desarrollo productivo, fortalecimiento institucional, reducción de desigualdades',
+      Salud:'Protección social, reducción de inequidades – enfoque desde su formación médica',
+      Educación:'Protección social y desarrollo humano (menor detalle programático publicado)',
+      Seguridad:'Defensa de la legalidad, fortalecimiento del Estado de Derecho',
+      'Medio Ambiente':'Desarrollo sostenible como parte del Estado Social de Derecho',
+      Corrupción:'Fortalecimiento del Estado de Derecho, instituciones sólidas',
+      Paz:'Construcción de consensos, defensa del Estado Social de Derecho',
+      Innovación:'No aparece como eje central de campaña',
+    },
+    controversias:'Figura altamente visible y polarizante. Cuestionamientos relacionados con cambios de partido y posiciones políticas a lo largo de su carrera. Se recomienda verificar en Procuraduría, Contraloría y Rama Judicial para una auditoría exhaustiva.',
+    vp:{nombre:'Martha Lucía Zamora Ávila',desc:'Abogada – Universidad Externado. Exvicefiscal General de la Nación, Exfiscal Delegada ante la Corte Suprema, Directora de la Agencia Nacional de Defensa Jurídica del Estado, directiva en la JEP. Perfil jurídico fuerte.'},
+    fortalezas:['Amplia experiencia política legislativa','Conocimiento del Congreso','Red de relaciones institucionales','Fórmula VP con sólido perfil jurídico'],
+    debilidades:['Alta polarización','Cuestionamientos por cambios de alineación política','Menor visibilidad en encuestas de primera vuelta'],
+    docRating:'Media',
+    calidad:{Seguridad:3,Economía:3,Salud:3,Educación:2,'M. Ambiente':2,Corrupción:3,Paz:3,Innovación:1},
+    insight:'Su candidatura se sustenta más en trayectoria y red institucional que en un programa de gobierno ampliamente publicado. La fórmula con Zamora aporta credibilidad jurídica. Compite por el espacio del centro-izquierda pragmático.',
+  },
+  {
+    id:'murillo',
+    nombre:'Luis Gilberto Murillo',
+    partido:'Independiente / Centro-progresista',
+    tendencia:'centro',
+    color:'#5598e0',
+    initials:'LM',
+    bio:'Ingeniero, exgobernador del Chocó, exembajador en EE.UU. y excanciller de Colombia. Uno de los perfiles con mayor reconocimiento técnico e internacional. Candidato con fuerte identidad territorial y ambiental.',
+    tags:['Medio ambiente','Desarrollo territorial','Diplomacia','Chocó'],
+    educacion:['Ingeniero de Minas – Universidad del Valle','Maestría en Ciencias – Universidad de Idaho (EE.UU.)'],
+    timeline:[
+      {year:'–',desc:'Gobernador del Chocó'},
+      {year:'–',desc:'Ministro de Ambiente de Colombia'},
+      {year:'–',desc:'Embajador de Colombia en Estados Unidos'},
+      {year:'–',desc:'Canciller de Colombia'},
+      {year:'2026',desc:'Candidato presidencial independiente'},
+    ],
+    privados:['Investigador y conferencista internacional en desarrollo sostenible','Trabajo con PNUD y organismos multilaterales'],
+    proyectos:['Gobernación del Chocó – desarrollo territorial en región marginada','Diplomacia ambiental como embajador y canciller','Programas de desarrollo sostenible con organismos internacionales'],
+    plan:{
+      Economía:'Transición productiva, desarrollo regional, economía verde, inclusión territorial – crecimiento compatible con sostenibilidad',
+      Salud:'Infraestructura sanitaria regional, cobertura territorial diferencial, fortalecimiento preventivo (énfasis Chocó, Amazonía, Pacífico)',
+      Educación:'Cobertura rural, infraestructura educativa, inclusión regional, acceso universitario',
+      Seguridad:'Inversión regional, fortalecimiento institucional, control de economías ilegales, presencia estatal y desarrollo territorial',
+      'Medio Ambiente':'Economía verde, protección amazónica, adaptación al cambio climático, energías limpias, conservación de biodiversidad',
+      Corrupción:'Transparencia territorial, modernización administrativa, control de recursos públicos en regiones vulnerables',
+      Paz:'Paz territorial, inversión regional, fortalecimiento institucional, protección ambiental como herramienta de estabilización',
+      Innovación:'Innovación ambiental, tecnología para transición energética, modernización regional sostenible',
+    },
+    controversias:'No se identifican controversias judiciales de alto perfil. Su carrera ha estado marcada principalmente por gestión pública territorial e internacional.',
+    vp:{nombre:'Por confirmar',desc:'La fórmula vicepresidencial no aparece detallada en los informes revisados. Se recomienda verificar en fuentes actualizadas de la Registraduría.'},
+    fortalezas:['Mayor experiencia técnica en medio ambiente de todos los candidatos','Reconocimiento internacional','Perfil territorial diferenciado','Coherencia entre trayectoria y propuestas'],
+    debilidades:['Menor estructura electoral','Necesita ampliar reconocimiento fuera de sectores técnicos y ambientalistas'],
+    docRating:'Media-Alta',
+    calidad:{Seguridad:3,Economía:3,Salud:3,Educación:3,'M. Ambiente':4,Corrupción:3,Paz:4,Innovación:3},
+    insight:'Posiblemente el candidato con mayor experiencia técnica y ejecutiva en medio ambiente. Su propuesta combina conservación con desarrollo regional, especialmente en zonas históricamente abandonadas. El más claro en visión territorial.',
+  },,{
+    id:'claudia',
+    nombre:'Claudia López Hernández',
+    partido:'Colombia Humana / Alianza Verde',
+    tendencia:'centro',
+    color:'#5598e0',
+    initials:'CL',
+    bio:'Politóloga, exsenadora y exalcaldesa de Bogotá (2020-2024). Una de las figuras más reconocidas del centro progresista. Tiene el programa de gobierno más técnicamente desarrollado del grupo, con calidad Muy Alta en la mayoría de temáticas.',
+    tags:['Anticorrupción','Medio ambiente','Innovación estatal','Educación'],
+    educacion:['Politóloga – Universidad de los Andes','Maestría en Ciencia Política – Universidad de los Andes','Doctorado en Ciencia Política – Universidad de Notre Dame (EE.UU.)'],
+    timeline:[
+      {year:'—',desc:'Senadora de la República – varios períodos'},
+      {year:'2020',desc:'Alcaldesa de Bogotá (2020–2024)'},
+      {year:'2026',desc:'Candidata presidencial'},
+    ],
+    privados:['Académica e investigadora en ciencia política','Conferencista nacional e internacional'],
+    proyectos:['Alcaldía de Bogotá: gestión ambiental urbana, ciclovías, presupuesto participativo','Debates legislativos de control político y anticorrupción como senadora'],
+    plan:{
+      Economía:'Crecimiento con inclusión territorial. Formalización laboral, infraestructura, competitividad regional y fortalecimiento institucional.',
+      Salud:'Reformar el sistema sin destruir sus capacidades. Fortalecer atención primaria, mejorar eficiencia financiera, digitalizar servicios e integrar redes de atención.',
+      Educación:'Cobertura, formación técnica, educación digital y educación superior vinculada a productividad y empleabilidad.',
+      Seguridad:'Inseguridad como fenómeno multicausal. Profesionalización policial, inteligencia de datos, tecnología para prevención y fortalecimiento judicial.',
+      'Medio Ambiente':'La propuesta ambiental más integral del grupo. Protección de páramos, recuperación de cuencas, transición energética gradual, economía verde y desarrollo urbano sostenible.',
+      Corrupción:'La propuesta anticorrupción más desarrollada del grupo. Gobierno abierto, datos públicos, trazabilidad contractual y digitalización estatal.',
+      Paz:'Paz mediante instituciones fuertes. Implementación de compromisos pendientes, protección de líderes sociales, fortalecimiento judicial y presencia estatal territorial.',
+      Innovación:'Tecnología como herramienta de eficiencia y transparencia. Gobierno digital, datos abiertos, digitalización estatal, conectividad e innovación empresarial.',
+    },
+    controversias:'Ha sido objeto de críticas y controversias políticas durante su gestión como alcaldesa de Bogotá. No registra condenas penales firmes relacionadas con su actividad política según información pública disponible.',
+    vp:{nombre:'Por confirmar',desc:'Verificar fórmula vicepresidencial actualizada en la Registraduría Nacional.'},
+    fortalezas:['Programa de gobierno más técnicamente desarrollado del grupo','Alta visibilidad nacional','Experiencia ejecutiva como alcaldesa de Bogotá','Eje ambiental y anticorrupción diferenciados'],
+    debilidades:['Alta polarización en sectores conservadores','Cuestionamientos a su gestión en Bogotá'],
+    docRating:'Muy Alta',
+    calidad:{Seguridad:4,Economía:4,Salud:5,Educación:5,'M. Ambiente':5,Corrupción:5,Paz:5,Innovación:5},
+    insight:'Es la candidata con mayor calidad documental del grupo en prácticamente todas las temáticas. El medio ambiente y la anticorrupción son sus ejes más diferenciados. Tiene programa de gobierno formal y técnicamente robusto publicado.',
+  }
+];
+
+const TEMAS = [
+  {
+    id:'seguridad',label:'🔒 Seguridad',
+    intro:'La seguridad es el tema transversal de prácticamente todos los candidatos. Existen tres enfoques claramente diferenciados que reflejan visiones de país distintas.',
+    grupos:[
+      {label:'Mano dura y control territorial',cands:['De la Espriella','Valencia','Miguel Uribe']},
+      {label:'Seguridad institucional y tecnológica',cands:['Claudia López','Lizcano']},
+      {label:'Seguridad ligada a transformación social',cands:['Cepeda','Fajardo','Murillo','Roy Barreras']},
+    ],
+    bloques:[
+      {nombre:'De la Espriella',rating:'Media',diag:'Crisis de autoridad estatal. Expansión de grupos armados, debilitamiento de FFMM, incremento del narcotráfico.',props:['Recuperación militar de territorios','Fortalecimiento de inteligencia','Incremento de capacidades operativas','Respaldo político explícito a Fuerzas Armadas','Endurecimiento de la respuesta estatal frente a grupos armados']},
+      {nombre:'Paloma Valencia',rating:'Alta',diag:'Pérdida de capacidad disuasiva del Estado. Debilidad institucional y crecimiento de economías ilegales.',props:['Incremento del pie de fuerza','Uso masivo de tecnología y drones','Inteligencia artificial aplicada a seguridad','Retomar erradicación forzada','Reforma del sistema penal']},
+      {nombre:'Miguel Uribe',rating:'Media',diag:'Pérdida del monopolio estatal de la fuerza como problema central.',props:['Recuperación de territorios','Fortalecimiento militar','Combate frontal al narcotráfico','Incremento de capacidades policiales']},
+      {nombre:'Claudia López',rating:'Alta',diag:'Inseguridad como fenómeno multicausal: debilidad institucional, corrupción, falta de coordinación y déficit tecnológico.',props:['Profesionalización policial','Inteligencia de datos','Tecnología aplicada a prevención','Fortalecimiento judicial','Coordinación entre niveles de gobierno']},
+      {nombre:'Lizcano',rating:'Media',diag:'La transformación tecnológica como clave para enfrentar la inseguridad.',props:['Gobierno digital','Analítica de datos','Interoperabilidad institucional','Tecnologías predictivas']},
+      {nombre:'Iván Cepeda',rating:'Alta',diag:'Inseguridad como consecuencia de problemas estructurales: desigualdad, exclusión territorial, incumplimientos del Acuerdo de Paz.',props:['Implementación integral del Acuerdo de Paz','Protección de líderes sociales','Desarrollo rural','Fortalecimiento institucional en regiones']},
+      {nombre:'Roy Barreras',rating:'Media-Alta',diag:'Colombia enfrenta degradación simultánea de seguridad territorial, economías ilegales y legitimidad institucional.',props:['Fortalecimiento institucional del Estado','Inteligencia estratégica','Recuperación territorial','Protección de líderes sociales','Seguridad vinculada a inversión social']},
+        {nombre:'Fajardo',rating:'Alta',diag:'Seguridad requiere simultáneamente fuerza estatal, prevención social, educación y oportunidades económicas.',props:['Fortalecer policía','Expandir grupos Gaula','Intervención social focalizada','Programas para jóvenes']},
+      {nombre:'Murillo',rating:'Media-Alta',diag:'Seguridad asociada a presencia estatal, desarrollo territorial y protección ambiental.',props:['Inversión regional','Fortalecimiento institucional','Control de economías ilegales']},
+    ],
+    conclusion:[
+      {bloque:'Mano dura y control territorial',cands:'De la Espriella, Valencia, Uribe'},
+      {bloque:'Seguridad institucional y tecnológica',cands:'Claudia López, Lizcano'},
+      {bloque:'Seguridad y transformación social',cands:'Cepeda, Fajardo, Murillo'},
+    ],
+  },
+  {
+    id:'economia',label:'📈 Economía',
+    intro:'En economía la diferencia ideológica es mucho más evidente. Los candidatos se agrupan en cinco escuelas económicas distintas.',
+    grupos:[
+      {label:'Libre mercado fuerte',cands:['De la Espriella','Valencia','Miguel Uribe']},
+      {label:'Economía social de mercado',cands:['Claudia López','Fajardo']},
+      {label:'Desarrollo sostenible territorial',cands:['Murillo']},
+      {label:'Estado más activo / redistributivo',cands:['Iván Cepeda','Roy Barreras']},
+      {label:'Economía digital',cands:['Lizcano']},
+    ],
+    bloques:[
+      {nombre:'De la Espriella',rating:'Media',diag:'Crecimiento frenado por exceso de regulación, incertidumbre jurídica y debilitamiento de la inversión privada.',props:['Reducción de cargas regulatorias','Incentivos a la inversión','Protección de propiedad privada','Promoción empresarial']},
+      {nombre:'Paloma Valencia',rating:'Alta',diag:'Baja competitividad, presión tributaria y débil crecimiento empresarial.',props:['Reducción de impuestos','Impulso al emprendimiento','Apertura a inversión','Simplificación tributaria']},
+      {nombre:'Miguel Uribe',rating:'Media',diag:'Recuperación de confianza inversionista como prioridad.',props:['Estabilidad regulatoria','Incentivos productivos','Seguridad para la inversión']},
+      {nombre:'Claudia López',rating:'Alta',diag:'Colombia necesita crecimiento con inclusión territorial.',props:['Formalización laboral','Infraestructura','Competitividad regional','Fortalecimiento institucional']},
+      {nombre:'Lizcano',rating:'Media-Alta',diag:'Colombia está rezagada en economía digital y transformación tecnológica.',props:['Transformación digital','Industria tecnológica','Emprendimiento digital','Innovación']},
+      {nombre:'Roy Barreras',rating:'Media',diag:'Colombia necesita crecimiento, estabilidad fiscal, reducción de desigualdad y fortalecimiento industrial.',props:['Industrialización','Desarrollo regional','Fortalecimiento agroindustrial','Infraestructura','Formalización laboral','Inversión pública estratégica']},
+        {nombre:'Iván Cepeda',rating:'Alta',diag:'La desigualdad como principal problema económico.',props:['Mayor presencia estatal','Redistribución','Fortalecimiento de derechos sociales','Desarrollo rural']},
+      {nombre:'Fajardo',rating:'Alta',diag:'El crecimiento económico depende de educación e institucionalidad.',props:['Productividad','Innovación','Capital humano','Desarrollo regional']},
+      {nombre:'Murillo',rating:'Media-Alta',diag:'Crecimiento económico compatible con sostenibilidad ambiental.',props:['Transición productiva','Desarrollo regional','Economía verde','Inclusión territorial']},
+    ],
+    conclusion:[
+      {bloque:'Liberal-conservadora',cands:'Valencia, Uribe, De la Espriella'},
+      {bloque:'Centro reformista',cands:'Claudia López, Fajardo'},
+      {bloque:'Economía digital',cands:'Lizcano'},
+      {bloque:'Desarrollo sostenible',cands:'Murillo'},
+      {bloque:'Economía redistributiva',cands:'Cepeda'},
+    ],
+  },
+  {
+    id:'salud',label:'🏥 Salud',
+    intro:'La salud es el tema más complejo porque está directamente condicionado por el debate sobre el futuro del sistema de aseguramiento colombiano.',
+    grupos:[
+      {label:'Reformar el sistema preservando aseguramiento',cands:['Claudia López','Fajardo','Valencia','Miguel Uribe','Roy Barreras']},
+      {label:'Mayor intervención estatal / fortalecimiento público',cands:['Cepeda','Murillo']},
+      {label:'Salud como tema secundario',cands:['De la Espriella','Lizcano']},
+    ],
+    bloques:[
+      {nombre:'Iván Cepeda',rating:'Alta',diag:'Sistema actual genera inequidades territoriales y dificultades de acceso. Dependencia de intermediarios, debilidad de atención primaria.',props:['Fortalecimiento de la red pública','Atención primaria preventiva','Cobertura territorial ampliada','Mayor presencia estatal en zonas rurales','Reducción de barreras administrativas']},
+      {nombre:'Claudia López',rating:'Muy Alta',diag:'Sostenibilidad financiera, oportunidad en atención, deudas entre actores, desigualdad territorial.',props:['Fortalecer atención primaria','Mejorar eficiencia financiera','Digitalización de servicios','Integración de redes de atención','Transparencia en flujo de recursos']},
+      {nombre:'Fajardo',rating:'Alta',diag:'Falta de articulación e inequidad territorial como principal problema.',props:['Atención primaria fortalecida','Prevención','Salud mental','Cobertura rural','Mejor coordinación institucional']},
+      {nombre:'Roy Barreras',rating:'Media',diag:'Ha defendido reformas para ampliar cobertura, fortalecer atención primaria y mejorar acceso regional.',props:['Atención primaria preventiva','Cobertura territorial','Fortalecimiento hospitalario','Mayor presencia estatal en salud rural','Modernización administrativa']},
+        {nombre:'Murillo',rating:'Media-Alta',diag:'Problemas de salud asociados a brechas regionales históricas (Chocó, Amazonía, Pacífico).',props:['Infraestructura sanitaria regional','Cobertura territorial','Atención diferencial','Fortalecimiento preventivo']},
+      {nombre:'Paloma Valencia',rating:'Alta',diag:'Crisis del sistema por problemas de gestión y financiamiento.',props:['Preservar aseguramiento','Mejorar eficiencia','Fortalecer competencia','Garantizar sostenibilidad financiera']},
+      {nombre:'Miguel Uribe',rating:'Media',diag:'El sistema debe preservarse y fortalecerse. Continuidad con ajustes.',props:['Continuidad institucional','Ajustes administrativos','Mejora de oportunidad','Sostenibilidad financiera']},
+      {nombre:'Lizcano',rating:'Media',diag:'La salud como problema de modernización institucional.',props:['Historia clínica digital','Interoperabilidad','Telemedicina','Transformación tecnológica']},
+      {nombre:'De la Espriella',rating:'Baja',diag:'No ha desarrollado la salud como eje principal. Prioridad secundaria frente a seguridad y economía.',props:['Mejorar eficiencia estatal','Garantizar prestación de servicios']},
+    ],
+    conclusion:[
+      {bloque:'Reforma progresiva del sistema',cands:'Claudia López, Fajardo'},
+      {bloque:'Fortalecimiento estatal',cands:'Cepeda, Murillo'},
+      {bloque:'Continuidad con ajustes',cands:'Valencia, Uribe'},
+    ],
+  },
+  {
+    id:'educacion',label:'📚 Educación',
+    intro:'En educación, la diferencia entre candidatos no es solo ideológica sino de profundidad programática. Prácticamente todos dicen que la educación importa, pero pocos presentan mecanismos concretos.',
+    grupos:[
+      {label:'Educación como motor de transformación',cands:['Fajardo','Cepeda','Roy Barreras']},
+      {label:'Educación para productividad y empleo',cands:['Claudia López','Valencia']},
+      {label:'Educación territorial',cands:['Murillo']},
+      {label:'Educación digital',cands:['Lizcano']},
+    ],
+    bloques:[
+      {nombre:'Fajardo',rating:'Muy Alta',diag:'El principal problema nacional es el rezago educativo. "Educación como motor de transformación social."',props:['Cobertura universal','Calidad educativa','Formación docente','Educación rural','Articulación con empleo','Ciencia e innovación']},
+      {nombre:'Claudia López',rating:'Muy Alta',diag:'Desconexión entre educación y mercado laboral.',props:['Cobertura','Formación técnica','Educación digital','Educación superior','Vinculación con productividad']},
+      {nombre:'Iván Cepeda',rating:'Alta',diag:'La educación reproduce desigualdades territoriales y sociales.',props:['Fortalecer educación pública','Universalizar acceso','Reducir brechas regionales','Incrementar inversión estatal']},
+      {nombre:'Roy Barreras',rating:'Media',diag:'La educación es clave para reducir desigualdad regional.',props:['Expansión universitaria','Educación técnica','Cobertura regional','Formación para empleo','Ciencia y tecnología']},
+        {nombre:'Murillo',rating:'Media-Alta',diag:'Las regiones periféricas presentan rezagos históricos.',props:['Cobertura rural','Infraestructura educativa','Inclusión regional','Acceso universitario']},
+      {nombre:'Paloma Valencia',rating:'Alta',diag:'La educación debe responder a necesidades productivas.',props:['Calidad educativa','Formación técnica','Competencias laborales','Participación empresarial']},
+      {nombre:'Miguel Uribe',rating:'Media',diag:'La calidad educativa es insuficiente.',props:['Fortalecer estándares','Mejorar desempeño académico','Vinculación laboral']},
+      {nombre:'Lizcano',rating:'Media',diag:'El sistema educativo no está preparando para la economía digital.',props:['Competencias digitales','Programación','Tecnología educativa','Innovación']},
+      {nombre:'De la Espriella',rating:'Baja',diag:'No es un eje principal de campaña. Referencias generales y poco desarrolladas.',props:['Propuestas generales sin mayor detalle']},
+    ],
+    conclusion:[
+      {bloque:'Educación y transformación social',cands:'Fajardo, Cepeda'},
+      {bloque:'Educación para productividad',cands:'Claudia López, Valencia'},
+      {bloque:'Educación territorial',cands:'Murillo'},
+      {bloque:'Educación digital',cands:'Lizcano'},
+    ],
+  },
+  {
+    id:'medioambiente',label:'🌿 Medio Ambiente',
+    intro:'El medio ambiente ha ganado relevancia desde 2018 por el cambio climático, deforestación amazónica, minería ilegal y presión internacional. Tres grupos claramente diferenciados.',
+    grupos:[
+      {label:'Ambientalismo como eje central',cands:['Claudia López','Murillo','Cepeda']},
+      {label:'Ambientalismo compatible con crecimiento',cands:['Fajardo','Lizcano','Roy Barreras']},
+      {label:'Ambientalismo subordinado a economía',cands:['Valencia','Miguel Uribe','De la Espriella']},
+    ],
+    bloques:[
+      {nombre:'Claudia López',rating:'Muy Alta',diag:'Colombia posee ventaja estratégica por biodiversidad pero enfrenta deforestación, minería ilegal, degradación hídrica.',props:['Protección de páramos','Recuperación de cuencas hidrográficas','Fortalecimiento de áreas protegidas','Transición energética gradual','Economía verde','Desarrollo urbano sostenible']},
+      {nombre:'Murillo',rating:'Alta',diag:'Deforestación amazónica, pobreza ambiental, brechas territoriales, vulnerabilidad climática.',props:['Economía verde','Protección amazónica','Adaptación al cambio climático','Desarrollo sostenible regional','Energías limpias','Conservación de biodiversidad']},
+      {nombre:'Iván Cepeda',rating:'Alta',diag:'Problemas ambientales relacionados con desigualdad territorial, economías ilegales y conflicto armado.',props:['Protección de ecosistemas estratégicos','Lucha contra minería ilegal','Fortalecimiento de comunidades rurales','Conservación asociada a desarrollo social']},
+      {nombre:'Roy Barreras',rating:'Media',diag:'Ha vinculado la agenda ambiental con desarrollo sostenible, paz territorial y transición energética.',props:['Protección ambiental regional','Energías limpias','Desarrollo sostenible','Reducción de deforestación','Transición energética gradual']},
+        {nombre:'Fajardo',rating:'Alta',diag:'Desafío ambiental abordado mediante conocimiento e innovación.',props:['Transición energética','Educación ambiental','Ciencia aplicada','Gestión sostenible del agua','Innovación ambiental']},
+      {nombre:'Lizcano',rating:'Media',diag:'Retos ambientales interpretados desde la innovación tecnológica.',props:['Monitoreo ambiental digital','Tecnología aplicada a conservación','Innovación productiva sostenible']},
+      {nombre:'Paloma Valencia',rating:'Media-Alta',diag:'Prioriza crecimiento económico y seguridad energética. La protección no debe frenar el desarrollo.',props:['Aprovechamiento de recursos naturales','Seguridad energética','Regulación ambiental eficiente']},
+      {nombre:'Miguel Uribe',rating:'Media',diag:'Desarrollo ambiental asociado a crecimiento económico.',props:['Aprovechamiento responsable de recursos','Desarrollo energético','Fortalecimiento institucional']},
+      {nombre:'De la Espriella',rating:'Baja',diag:'No identifica el medio ambiente como un eje central de campaña.',props:['Referencias subordinadas al crecimiento económico']},
+    ],
+    conclusion:[
+      {bloque:'Ambientalismo estructural',cands:'Claudia López, Murillo, Cepeda'},
+      {bloque:'Sostenibilidad e innovación',cands:'Fajardo, Lizcano'},
+      {bloque:'Ambientalismo subordinado al crecimiento',cands:'Valencia, Uribe, De la Espriella'},
+    ],
+  },
+  {
+    id:'corrupcion',label:'⚖️ Corrupción',
+    intro:'La corrupción aparece en casi todos los programas. La diferencia clave: muchos la tratan como problema moral, pocos como problema institucional.',
+    grupos:[
+      {label:'Reforma institucional profunda',cands:['Claudia López','Fajardo']},
+      {label:'Transparencia ligada a fortalecimiento estatal',cands:['Cepeda','Murillo','Roy Barreras']},
+      {label:'Control y sanción',cands:['Valencia','Miguel Uribe']},
+      {label:'Tecnología como solución',cands:['Lizcano']},
+    ],
+    bloques:[
+      {nombre:'Claudia López',rating:'Muy Alta',diag:'Corrupción como obstáculo al desarrollo: captura del Estado, contratación irregular, falta de transparencia.',props:['Gobierno abierto y datos públicos','Trazabilidad contractual','Fortalecimiento de organismos de control','Digitalización estatal']},
+      {nombre:'Fajardo',rating:'Alta',diag:'Corrupción como problema estructural de confianza institucional.',props:['Transparencia y rendición de cuentas','Mérito en administración pública','Fortalecimiento institucional']},
+      {nombre:'Iván Cepeda',rating:'Alta',diag:'Corrupción asociada a desigualdad y concentración del poder.',props:['Fortalecimiento institucional','Control ciudadano','Transparencia presupuestal','Participación social']},
+      {nombre:'Murillo',rating:'Media-Alta',diag:'Corrupción como debilidad institucional regional.',props:['Transparencia territorial','Modernización administrativa','Control de recursos públicos']},
+      {nombre:'Paloma Valencia',rating:'Alta',diag:'Corrupción surge por impunidad y exceso de discrecionalidad estatal.',props:['Endurecimiento de sanciones','Mayor control fiscal','Transparencia administrativa']},
+      {nombre:'Miguel Uribe',rating:'Media',diag:'Corrupción relacionada con debilidad institucional.',props:['Fortalecimiento de organismos de control','Mayor vigilancia administrativa']},
+      {nombre:'Lizcano',rating:'Media',diag:'Corrupción asociada a falta de digitalización.',props:['Gobierno digital','Automatización de trámites','Datos abiertos']},
+      {nombre:'Roy Barreras',rating:'Media-Baja',diag:'Plantea que la corrupción afecta la legitimidad institucional y la confianza ciudadana, pero no es su eje más desarrollado.',props:['Transparencia administrativa','Fortalecimiento institucional','Modernización estatal','Rendición de cuentas']},
+        {nombre:'De la Espriella',rating:'Baja',diag:'Corrupción principalmente como problema de impunidad.',props:['Endurecimiento de sanciones','Mayor capacidad investigativa']},
+    ],
+    conclusion:[
+      {bloque:'Reforma institucional',cands:'Claudia López, Fajardo'},
+      {bloque:'Transparencia y participación',cands:'Cepeda, Murillo'},
+      {bloque:'Control y sanción',cands:'Valencia, Uribe'},
+      {bloque:'Tecnología como solución',cands:'Lizcano'},
+    ],
+  },
+  {
+    id:'paz',label:'🕊️ Paz',
+    intro:'La paz sigue siendo estructural en Colombia. La discusión ya no gira alrededor de "estar a favor o en contra del acuerdo" sino de implementación, seguridad territorial y negociaciones futuras.',
+    grupos:[
+      {label:'Paz como eje central del gobierno',cands:['Cepeda','Murillo','Roy Barreras']},
+      {label:'Paz como complemento de seguridad y desarrollo',cands:['Fajardo','Claudia López']},
+      {label:'Seguridad por encima de los procesos de paz',cands:['Valencia','Miguel Uribe','De la Espriella']},
+    ],
+    bloques:[
+      {nombre:'Iván Cepeda',rating:'Muy Alta',diag:'Incumplimiento parcial de los acuerdos y ausencia del Estado en amplias regiones como causa principal de violencia.',props:['Implementación integral del Acuerdo de Paz','Fortalecimiento de los PDET','Protección de líderes sociales','Desarrollo rural integral','Sustitución de economías ilícitas','Fortalecimiento de justicia transicional']},
+      {nombre:'Roy Barreras',rating:'Muy Alta',diag:'La paz es su temática más sólida. Considera que la implementación del acuerdo sigue incompleta y que la violencia persistirá sin transformación territorial.',props:['Implementación integral del Acuerdo de Paz','Negociación con grupos armados','Desarrollo rural','Protección de líderes sociales','Presencia institucional regional']},
+        {nombre:'Murillo',rating:'Alta',diag:'Violencia persiste principalmente en regiones históricamente abandonadas.',props:['Paz territorial','Inversión regional','Fortalecimiento institucional','Protección de comunidades vulnerables','Protección ambiental como herramienta de estabilización']},
+      {nombre:'Fajardo',rating:'Alta',diag:'La paz es condición necesaria para el desarrollo, pero no el único objetivo.',props:['Implementación responsable de acuerdos','Fortalecimiento institucional','Educación para territorios vulnerables','Prevención del reclutamiento']},
+      {nombre:'Claudia López',rating:'Muy Alta',diag:'La paz debe consolidarse mediante instituciones fuertes y seguridad efectiva.',props:['Implementación de compromisos pendientes','Protección de líderes sociales','Fortalecimiento judicial','Presencia estatal territorial']},
+      {nombre:'Paloma Valencia',rating:'Alta',diag:'Principal amenaza es la expansión de grupos armados ilegales.',props:['Recuperación del control territorial','Fortalecimiento militar','Revisión crítica de políticas de negociación','Lucha contra narcotráfico']},
+      {nombre:'Miguel Uribe',rating:'Media',diag:'Fortalecimiento de la seguridad como requisito previo para cualquier estabilización.',props:['Recuperación territorial','Combate al narcotráfico','Fortalecimiento institucional']},
+      {nombre:'De la Espriella',rating:'Media',diag:'La prioridad es derrotar estructuras criminales.',props:['Fortalecimiento militar','Recuperación del control territorial','Incremento de capacidades operativas']},
+      {nombre:'Lizcano',rating:'Baja',diag:'No presenta una agenda de paz particularmente desarrollada.',props:['La paz aparece asociada a modernización estatal y tecnología']},
+    ],
+    conclusion:[
+      {bloque:'Paz territorial y transformación social',cands:'Cepeda, Murillo'},
+      {bloque:'Paz institucional',cands:'Claudia López, Fajardo'},
+      {bloque:'Seguridad como condición previa',cands:'Valencia, Uribe, De la Espriella'},
+    ],
+  },
+  {
+    id:'innovacion',label:'💡 Innovación',
+    intro:'Esta es la temática con mayor diferencia de profundidad. Aunque casi todos mencionan tecnología, pocos la convierten en política pública estructurada.',
+    grupos:[
+      {label:'Innovación como eje central',cands:['Lizcano']},
+      {label:'Innovación para modernizar el Estado',cands:['Claudia López','Fajardo']},
+      {label:'Innovación para competitividad',cands:['Valencia','Miguel Uribe']},
+      {label:'Innovación subordinada a otras prioridades',cands:['Cepeda','Murillo','De la Espriella','Roy Barreras']},
+    ],
+    bloques:[
+      {nombre:'Lizcano',rating:'Alta',diag:'Colombia enfrenta rezago en digitalización, IA, conectividad y productividad tecnológica.',props:['Gobierno digital e IA aplicada al sector público','Conectividad nacional','Formación tecnológica','Economía digital','Transformación productiva']},
+      {nombre:'Claudia López',rating:'Muy Alta',diag:'Colombia debe modernizar instituciones y aumentar productividad.',props:['Gobierno digital','Datos abiertos','Digitalización estatal','Conectividad','Innovación empresarial']},
+      {nombre:'Fajardo',rating:'Alta',diag:'Innovación vinculada a educación y desarrollo productivo.',props:['Ciencia e investigación','Desarrollo tecnológico','Innovación empresarial','Formación de talento']},
+      {nombre:'Paloma Valencia',rating:'Media-Alta',diag:'La competitividad colombiana requiere mayor incorporación tecnológica.',props:['Transformación empresarial','Tecnología productiva','Innovación privada','Modernización estatal']},
+      {nombre:'Miguel Uribe',rating:'Media',diag:'Innovación asociada a productividad y empleo.',props:['Emprendimiento','Modernización productiva','Digitalización']},
+      {nombre:'Iván Cepeda',rating:'Media',diag:'La innovación no aparece como prioridad principal.',props:['Ciencia aplicada al desarrollo social','Tecnología para inclusión']},
+      {nombre:'Roy Barreras',rating:'Media',diag:'Colombia necesita modernizar el Estado y aumentar productividad. La innovación como herramienta de modernización, no como eje ideológico central.',props:['Digitalización estatal','Tecnología aplicada a salud y educación','Innovación productiva','Conectividad regional']},
+        {nombre:'Murillo',rating:'Media',diag:'Innovación asociada a sostenibilidad y desarrollo regional.',props:['Innovación ambiental','Tecnología para transición energética','Modernización regional']},
+      {nombre:'De la Espriella',rating:'Baja',diag:'No existe una agenda tecnológica claramente desarrollada.',props:['Menciones ligadas a seguridad e inteligencia']},
+    ],
+    conclusion:[
+      {bloque:'Innovación como eje de desarrollo nacional',cands:'Lizcano'},
+      {bloque:'Innovación para modernización estatal',cands:'Claudia López, Fajardo'},
+      {bloque:'Innovación para competitividad económica',cands:'Valencia, Uribe'},
+      {bloque:'Innovación subordinada a otras agendas',cands:'Cepeda, Murillo, De la Espriella'},
+    ],
+  },
+];
+
+const CALIDAD_GLOBAL = [
+  {nombre:'Claudia López',tendencia:'centro',rating:'Muy Alta',calidad:{Seguridad:5,Economía:5,Salud:5,Educación:5,'M. Ambiente':5,Corrupción:5,Paz:5,Innovación:5}},
+  {nombre:'Claudia López',tendencia:'centro',rating:'Muy Alta',calidad:{Seguridad:4,Economía:4,Salud:5,Educación:5,'M. Ambiente':5,Corrupción:5,Paz:5,Innovación:5}},
+  {nombre:'Sergio Fajardo',tendencia:'centro',rating:'Muy Alta',calidad:{Seguridad:4,Economía:4,Salud:4,Educación:5,'M. Ambiente':4,Corrupción:4,Paz:4,Innovación:4}},
+  {nombre:'Paloma Valencia',tendencia:'derecha',rating:'Alta',calidad:{Seguridad:5,Economía:4,Salud:4,Educación:4,'M. Ambiente':3,Corrupción:4,Paz:4,Innovación:3}},
+  {nombre:'Iván Cepeda',tendencia:'izquierda',rating:'Alta',calidad:{Seguridad:4,Economía:4,Salud:4,Educación:4,'M. Ambiente':4,Corrupción:4,Paz:5,Innovación:3}},
+  {nombre:'Luis Gilberto Murillo',tendencia:'centro',rating:'Media-Alta',calidad:{Seguridad:3,Economía:3,Salud:3,Educación:3,'M. Ambiente':4,Corrupción:3,Paz:4,Innovación:3}},
+  {nombre:'Mauricio Lizcano',tendencia:'centro',rating:'Media-Alta',calidad:{Seguridad:3,Economía:3,Salud:3,Educación:3,'M. Ambiente':3,Corrupción:3,Paz:1,Innovación:4}},
+  {nombre:'Miguel Uribe',tendencia:'derecha',rating:'Media',calidad:{Seguridad:3,Economía:3,Salud:2,Educación:2,'M. Ambiente':2,Corrupción:2,Paz:2,Innovación:2}},
+  {nombre:'Roy Barreras',tendencia:'centro',rating:'Media-Alta',calidad:{Seguridad:3,Economía:2,Salud:2,Educación:2,'M. Ambiente':2,Corrupción:2,Paz:5,Innovación:2}},
+  {nombre:'De la Espriella',tendencia:'derecha',rating:'Media-Baja',calidad:{Seguridad:3,Economía:3,Salud:1,Educación:1,'M. Ambiente':1,Corrupción:1,Paz:3,Innovación:1}},
+];
+
+// ══════════════════════════════════════════
+// STATE & RENDER
+// ══════════════════════════════════════════
+
+let activeFilter = 'todos';
+
+function showSection(id) {
+  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function setFilter(el) {
+  document.querySelectorAll('.filt').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  activeFilter = el.dataset.f;
+  renderGrid();
+}
+
+function filterCandidatos() { renderGrid(); }
+
+function docDots(rating) {
+  const map = {'Muy Alta':5,'Alta':4,'Media-Alta':3,'Media':2,'Media-Baja':1,'Baja':1};
+  const n = map[rating] || 2;
+  let dots = '';
+  for(let i=1;i<=5;i++) dots += `<div class="dot ${i<=n?'on':'off'}"></div>`;
+  return dots;
+}
+
+function badgeClass(t) {
+  if(t==='izquierda') return 'badge-izq';
+  if(t==='centro') return 'badge-cen';
+  if(t==='derecha') return 'badge-der';
+  return 'badge-out';
+}
+function badgeLabel(t) {
+  return {izquierda:'Izquierda',centro:'Centro',derecha:'Derecha',outsider:'Outsider'}[t]||t;
+}
+
+function renderGrid() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const grid = document.getElementById('candidatosGrid');
+  const filtered = CANDIDATOS.filter(c => {
+    const matchF = activeFilter === 'todos' || c.tendencia === activeFilter;
+    const matchQ = !q || c.nombre.toLowerCase().includes(q) || c.partido.toLowerCase().includes(q) || c.tags.some(t=>t.toLowerCase().includes(q));
+    return matchF && matchQ;
+  });
+  if(!filtered.length) {
+    grid.innerHTML = '<div class="empty"><div class="empty-icon">🔍</div><p>No se encontraron candidatos con ese criterio.</p></div>';
+    return;
+  }
+  grid.innerHTML = filtered.map((c,i) => `
+    <div class="card" style="animation-delay:${i*0.06}s" onclick="openModal('${c.id}')">
+      <div class="card-stripe" style="background:${c.color}"></div>
+      <div class="card-body">
+        <div class="card-header">
+          <div class="avatar" style="background:${c.color}">${c.initials}</div>
+          <div class="card-meta">
+            <div class="card-name">${c.nombre}</div>
+            <div class="card-partido">${c.partido}</div>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge ${badgeClass(c.tendencia)}">${badgeLabel(c.tendencia)}</span>
+          ${c.tags.slice(0,2).map(t=>`<span class="badge badge-info">${t}</span>`).join('')}
+        </div>
+        <div class="card-bio">${c.bio}</div>
+        <div class="card-tags">${c.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+        <div class="card-footer">
+          <div class="doc-rating">
+            <span class="doc-label">Doc.</span>
+            <div class="dots">${docDots(c.docRating)}</div>
+            <span class="doc-label">${c.docRating}</span>
+          </div>
+          <button class="btn-ver">Ver perfil →</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── MODAL ──
+function openModal(id) {
+  const c = CANDIDATOS.find(x=>x.id===id);
+  if(!c) return;
+  document.getElementById('modalStripe').style.background = c.color;
+  document.getElementById('mAvatar').style.background = c.color;
+  document.getElementById('mAvatar').textContent = c.initials;
+  document.getElementById('mName').textContent = c.nombre;
+  document.getElementById('mPartido').innerHTML = `<span class="badge ${badgeClass(c.tendencia)}" style="margin-right:8px">${badgeLabel(c.tendencia)}</span>${c.partido}`;
+
+  const tabs = ['Perfil','Plan de Gobierno','Controversias','Contexto'];
+  document.getElementById('mTabs').innerHTML = tabs.map((t,i)=>`<button class="mtab ${i===0?'active':''}" onclick="switchTab(this,${i})">${t}</button>`).join('');
+
+  document.getElementById('mContents').innerHTML = `
+    <!-- TAB 0: PERFIL -->
+    <div class="modal-tab-content active">
+      <div class="m-section">
+        <div class="m-title">Presentación</div>
+        <div class="m-text">${c.bio}</div>
+      </div>
+      <div class="m-section">
+        <div class="m-title">Educación</div>
+        <ul class="m-list">${c.educacion.map(e=>`<li>${e}</li>`).join('')}</ul>
+      </div>
+      <div class="m-section">
+        <div class="m-title">Línea de tiempo política</div>
+        <div class="timeline">${c.timeline.map(t=>`<div class="tl-item"><div class="tl-year">${t.year}</div><div class="tl-desc">${t.desc}</div></div>`).join('')}</div>
+      </div>
+      <div class="m-section">
+        <div class="m-title">Cargos privados / académicos</div>
+        <ul class="m-list">${c.privados.map(p=>`<li>${p}</li>`).join('')}</ul>
+      </div>
+      <div class="m-section">
+        <div class="m-title">Proyectos, logros y banderas</div>
+        <ul class="m-list">${c.proyectos.map(p=>`<li>${p}</li>`).join('')}</ul>
+      </div>
+      <div class="m-section">
+        <div class="m-title">Fórmula Vicepresidencial</div>
+        <div class="vp-card">
+          <div class="vp-icon">🤝</div>
+          <div><div class="vp-name">${c.vp.nombre}</div><div class="vp-detail">${c.vp.desc}</div></div>
+        </div>
+      </div>
+    </div>
+    <!-- TAB 1: PLAN -->
+    <div class="modal-tab-content">
+      <div class="m-section">
+        <div class="m-title">Plan de gobierno – líneas principales</div>
+        <div class="plan-row">
+          ${Object.entries(c.plan).map(([k,v])=>`
+            <div class="plan-card">
+              <div class="plan-topic">${k}</div>
+              <div class="plan-detail">${v}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="m-section" style="margin-top:20px;">
+        <div class="m-title">Calidad documental por tema</div>
+        ${Object.entries(c.calidad).map(([t,v])=>`
+          <div style="display:flex;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid var(--border);">
+            <span style="font-size:0.78rem;color:var(--muted);min-width:100px;">${t}</span>
+            <div style="flex:1;height:4px;background:var(--bg3);border-radius:2px;">
+              <div style="height:100%;width:${v*20}%;background:${c.color};border-radius:2px;transition:width 0.6s;"></div>
+            </div>
+            <span style="font-size:0.72rem;color:var(--muted);">${['','Baja','Media','Media-Alta','Alta','Muy Alta'][v]}</span>
+          </div>
+        `).join('')}
+      </div>
+      ${c.insight ? `<div class="m-section" style="margin-top:20px;"><div class="m-title">💡 Análisis estratégico</div><div class="insight-box">${c.insight}</div></div>` : ''}
+    </div>
+    <!-- TAB 2: CONTROVERSIAS -->
+    <div class="modal-tab-content">
+      <div class="m-section">
+        <div class="m-title">Controversias y expediente</div>
+        <div class="controversy-box">${c.controversias}</div>
+        <div class="clean-box">⚖️ <strong>Nota metodológica:</strong> Esta guía diferencia siempre entre denuncia, investigación y condena. Para verificar el estado judicial de cualquier candidato se recomienda consultar directamente Procuraduría (<a href="https://www.procuraduria.gov.co" target="_blank" style="color:var(--amarillo)">procuraduria.gov.co</a>), Contraloría y la Rama Judicial.</div>
+      </div>
+    </div>
+    <!-- TAB 3: CONTEXTO -->
+    <div class="modal-tab-content">
+      <div class="m-section">
+        <div class="m-title">Fortalezas electorales</div>
+        <ul class="m-list">${c.fortalezas.map(f=>`<li>${f}</li>`).join('')}</ul>
+      </div>
+      <div class="m-section">
+        <div class="m-title">Debilidades / retos</div>
+        <ul class="m-list">${c.debilidades.map(d=>`<li>${d}</li>`).join('')}</ul>
+      </div>
+    </div>
+  `;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function switchTab(el, idx) {
+  document.querySelectorAll('.mtab').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.modal-tab-content').forEach((c,i)=>{
+    c.classList.toggle('active', i===idx);
+  });
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModalIf(e) {
+  if(e.target === document.getElementById('modal')) closeModal();
+}
+
+// ── TEMÁTICO ──
+function renderTematico() {
+  const nav = document.getElementById('temaNav');
+  const contents = document.getElementById('temaContents');
+
+  nav.innerHTML = TEMAS.map((t,i)=>`<button class="tema-btn ${i===0?'active':''}" onclick="switchTema(this,'${t.id}')">${t.label}</button>`).join('');
+
+  contents.innerHTML = TEMAS.map((t,i)=>`
+    <div class="tema-content ${i===0?'active':''}" id="tema-${t.id}">
+      <div class="tema-intro">
+        <div class="tema-intro-label">Contexto del tema</div>
+        <div class="tema-intro-text">${t.intro}</div>
+      </div>
+      <div class="grupos-grid">
+        ${t.grupos.map(g=>`
+          <div class="grupo-card">
+            <div class="grupo-label">${g.label}</div>
+            <div class="grupo-cands">${g.cands.map(c=>`<span class="gcand">${c}</span>`).join('')}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="cand-blocks">
+        ${t.bloques.map(b=>`
+          <div class="cand-block">
+            <div class="cand-block-header" onclick="toggleBlock(this)">
+              <div class="cand-block-name">${b.nombre}</div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="cand-block-rating ${ratingClass(b.rating)}">${b.rating}</span>
+                <span style="color:var(--muted);font-size:0.8rem;">▾</span>
+              </div>
+            </div>
+            <div class="cand-block-body">
+              <div class="cand-block-diag">Diagnóstico</div>
+              <div class="cand-block-text">${b.diag}</div>
+              <div class="cand-block-diag">Propuestas</div>
+              <ul class="cand-block-props">${b.props.map(p=>`<li>${p}</li>`).join('')}</ul>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <div style="margin-top:28px;">
+        <div class="m-title" style="font-size:0.7rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border);">Conclusión — Bloques de posición</div>
+        <table class="conclusion-table">
+          <thead><tr><th>Bloque / Enfoque</th><th>Candidatos</th></tr></thead>
+          <tbody>${t.conclusion.map(r=>`<tr><td>${r.bloque}</td><td>${r.cands}</td></tr>`).join('')}</tbody>
+        </table>
+      </div>
+    </div>
+  `).join('');
+}
+
+function ratingClass(r) {
+  if(r==='Muy Alta') return 'r-muy-alta';
+  if(r==='Alta') return 'r-alta';
+  if(r==='Baja') return 'r-baja';
+  return 'r-media';
+}
+
+function switchTema(el, id) {
+  document.querySelectorAll('.tema-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.tema-content').forEach(c=>c.classList.remove('active'));
+  document.getElementById('tema-'+id).classList.add('active');
+}
+
+function toggleBlock(header) {
+  const body = header.nextElementSibling;
+  body.classList.toggle('open');
+}
+
+// ── CALIDAD ──
+function renderCalidad() {
+  const grid = document.getElementById('calidadGrid');
+  grid.innerHTML = CALIDAD_GLOBAL.map(c=>`
+    <div class="cal-card">
+      <div class="cal-name">${c.nombre}</div>
+      <span class="cal-rating ${ratingClass(c.rating)}">${c.rating}</span>
+      <div class="cal-bars">
+        ${Object.entries(c.calidad).map(([t,v])=>`
+          <div class="cal-topic">
+            <span class="cal-topic-name">${t}</span>
+            <div class="cal-bar-bg"><div class="cal-bar-fill" style="width:${v*20}%"></div></div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── INIT ──
+renderGrid();
+renderTematico();
+renderCalidad();
+</script>
+</body>
+</html>
